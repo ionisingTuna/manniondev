@@ -10,7 +10,11 @@ import {
   Linkedin,
   Palette,
   Server,
+  Briefcase,
+  MessageCircleQuestion,
+  Footprints,
   Terminal,
+  Wallet,
   Wrench,
 } from "lucide-react";
 
@@ -102,7 +106,7 @@ function Index() {
             <span className="section-number">01 / SELECTED PROJECTS</span>
           </div>
           <p className="section-note">
-            A language-learning product and two small experiments in interaction design.
+            A language-learning product and six small experiments and tools.
           </p>
           <div className="project-grid">
             <article className="project-card project-card-featured">
@@ -152,7 +156,7 @@ function Index() {
 
             <article className="project-card">
               <div className="project-art art-second" aria-hidden="true">
-                <span className="terminal-prefix">~/tally</span>
+                <span className="terminal-prefix">~/number-buddy</span>
                 <div className="big-braces">
                   &#123;<span>=</span>&#125;
                 </div>
@@ -161,7 +165,7 @@ function Index() {
               <div className="project-info">
                 <div>
                   <span className="project-label">LIVE / SIDE PROJECT</span>
-                  <h3>Tally</h3>
+                  <h3>Number Buddy</h3>
                 </div>
                 <Terminal size={25} strokeWidth={1.4} />
               </div>
@@ -208,6 +212,122 @@ function Index() {
                   rel="noopener noreferrer"
                 >
                   know-your-mates.lovable.app <ArrowUpRight size={13} />
+                </a>
+              </div>
+            </article>
+
+            <article className="project-card">
+              <div className="project-art art-fourth" aria-hidden="true">
+                <span className="terminal-prefix">~/my-ledger</span>
+                <div className="big-braces">
+                  &#123;<span>&#8364;</span>&#125;
+                </div>
+                <span className="art-caption">A PERSONAL FINANCE TRACKER</span>
+              </div>
+              <div className="project-info">
+                <div>
+                  <span className="project-label">LIVE / SIDE PROJECT</span>
+                  <h3>My Ledger</h3>
+                </div>
+                <Wallet size={25} strokeWidth={1.4} />
+              </div>
+              <p>
+                A personal finance tracker that keeps a running ledger of income and expenses.
+                Euro-first, with entries saved in the browser so they survive a refresh. Built with
+                React, Vite and Tailwind CSS, with unit tests around the persistence layer.
+              </p>
+              <div className="project-links">
+                <a
+                  href="https://tidy-tally-trail.lovable.app"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  tidy-tally-trail.lovable.app <ArrowUpRight size={13} />
+                </a>
+              </div>
+            </article>
+
+            <article className="project-card">
+              <div className="project-art art-fifth" aria-hidden="true">
+                <span className="terminal-prefix">~/jobs-of-now</span>
+                <div className="big-braces">
+                  &#123;<span>&#10003;</span>&#125;
+                </div>
+                <span className="art-caption">A JOB SEARCH WORKSPACE</span>
+              </div>
+              <div className="project-info">
+                <div>
+                  <span className="project-label">LIVE / SIDE PROJECT</span>
+                  <h3>Jobs Of Now</h3>
+                </div>
+                <Briefcase size={25} strokeWidth={1.4} />
+              </div>
+              <p>
+                A job search workspace for keeping track of opportunities: explore roles, save the
+                ones worth a closer look and give every application a next step. Built with React,
+                TypeScript and Tailwind CSS.
+              </p>
+              <div className="project-links">
+                <a href="https://jobs-of-now.lovable.app" target="_blank" rel="noopener noreferrer">
+                  jobs-of-now.lovable.app <ArrowUpRight size={13} />
+                </a>
+              </div>
+            </article>
+
+            <article className="project-card">
+              <div className="project-art art-sixth" aria-hidden="true">
+                <span className="terminal-prefix">~/yapcloak</span>
+                <div className="big-braces">
+                  &#123;<span>&#33;</span>&#125;
+                </div>
+                <span className="art-caption">ANONYMOUS Q&amp;A PARTY APP</span>
+              </div>
+              <div className="project-info">
+                <div>
+                  <span className="project-label">LIVE / SIDE PROJECT</span>
+                  <h3>Yap Cloak</h3>
+                </div>
+                <MessageCircleQuestion size={25} strokeWidth={1.4} />
+              </div>
+              <p>
+                An anonymous Q&amp;A party app: create a room, share the code and let everyone ask
+                and answer without names attached. Built with React, TypeScript, Tailwind CSS and
+                Supabase, with real-time votes and reactions.
+              </p>
+              <div className="project-links">
+                <a href="https://yapcloak.xyz" target="_blank" rel="noopener noreferrer">
+                  yapcloak.xyz <ArrowUpRight size={13} />
+                </a>
+              </div>
+            </article>
+
+            <article className="project-card">
+              <div className="project-art art-seventh" aria-hidden="true">
+                <span className="terminal-prefix">~/wanderwort</span>
+                <div className="big-braces">
+                  &#123;<span>&#126;</span>&#125;
+                </div>
+                <span className="art-caption">EVERY STEP TELLS A STORY</span>
+              </div>
+              <div className="project-info">
+                <div>
+                  <span className="project-label">LIVE DEMO / SIDE PROJECT</span>
+                  <h3>Wanderwort</h3>
+                </div>
+                <Footprints size={25} strokeWidth={1.4} />
+              </div>
+              <p>
+                A walking companion that turns a stroll through the city into a story hunt, with
+                German vocabulary woven into each tale. Built with React, TypeScript and React
+                Router. Currently a demo with sample walks around Berlin.
+              </p>
+              <div className="project-links">
+                <a
+                  href="https://wonderwalk-wordtrail.lovable.app"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  wonderwalk-wordtrail.lovable.app <ArrowUpRight size={13} />
                 </a>
               </div>
             </article>
