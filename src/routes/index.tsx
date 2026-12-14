@@ -4,6 +4,7 @@ import {
   ArrowDown,
   ArrowUpRight,
   Binary,
+  BookOpen,
   Braces,
   Code2,
   Github,
@@ -170,7 +171,9 @@ function Index() {
               </div>
               <div className="project-info">
                 <div>
-                  <span className="project-label">LIVE PRODUCT / FOUNDER & FULL-STACK ENGINEER</span>
+                  <span className="project-label">
+                    LIVE PRODUCT / FOUNDER & FULL-STACK ENGINEER
+                  </span>
                   <h3>Zero Fluency</h3>
                 </div>
                 <Braces size={25} strokeWidth={1.4} />
@@ -414,7 +417,8 @@ function Index() {
               <span className="xp-dates">MAY 2026 - PRESENT</span>
               <div className="xp-body">
                 <h3>
-                  Founder & Full-Stack Engineer <span className="xp-co">ZeroFluency.com · Berlin</span>
+                  Founder & Full-Stack Engineer{" "}
+                  <span className="xp-co">ZeroFluency.com · Berlin</span>
                 </h3>
                 <p>
                   Designed, built and launched a live language-learning app with React (TanStack
@@ -452,7 +456,8 @@ function Index() {
               <span className="xp-dates">MAR 2024 - JUN 2024</span>
               <div className="xp-body">
                 <h3>
-                  Web & Automation Developer <span className="xp-co">Alternative Dublin · Dublin</span>
+                  Web & Automation Developer{" "}
+                  <span className="xp-co">Alternative Dublin · Dublin</span>
                 </h3>
                 <p>
                   Built and launched client websites with SEO, migrated sites and domains, and
@@ -478,7 +483,8 @@ function Index() {
               <span className="xp-dates">JUL 2019 - MAR 2020</span>
               <div className="xp-body">
                 <h3>
-                  Systems Developer <span className="xp-co">Courtlough Shooting Grounds · Dublin</span>
+                  Systems Developer{" "}
+                  <span className="xp-co">Courtlough Shooting Grounds · Dublin</span>
                 </h3>
                 <p>
                   Built a CRM and membership system for hundreds of members with Python and Google
@@ -559,6 +565,20 @@ function Index() {
               <span className="about-tag">
                 <Languages size={16} /> English and German
               </span>
+              <a
+                className="codewars-badge"
+                href="https://www.codewars.com/users/ionisingtuna"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <img
+                  src="https://www.codewars.com/users/ionisingtuna/badges/large"
+                  alt="ionisingtuna's Codewars badge"
+                  width="400"
+                  height="40"
+                  loading="lazy"
+                />
+              </a>
             </div>
           </div>
         </section>
@@ -588,6 +608,10 @@ function Index() {
                 rel="noopener noreferrer"
               >
                 <Linkedin size={17} strokeWidth={1.6} /> linkedin.com/in/ionisingtuna
+                <ArrowUpRight className="arrow" size={15} />
+              </a>
+              <a href="https://medium.com/@ionisingtuna" target="_blank" rel="noopener noreferrer">
+                <BookOpen size={17} strokeWidth={1.6} /> medium.com/@ionisingtuna
                 <ArrowUpRight className="arrow" size={15} />
               </a>
               <a href="https://zerofluency.com" target="_blank" rel="noopener noreferrer">
