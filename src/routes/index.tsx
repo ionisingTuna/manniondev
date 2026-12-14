@@ -1,13 +1,16 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useEffect } from "react";
 import {
   ArrowDown,
   ArrowUpRight,
+  Binary,
   Braces,
   Code2,
   Github,
   Globe,
   Languages,
   Linkedin,
+  ListTodo,
   Palette,
   Server,
   Briefcase,
@@ -41,6 +44,60 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const root = document.querySelector(".portfolio");
+    if (!root) return;
+    root.classList.add("motion-ok");
+
+    const revealTargets = root.querySelectorAll(
+      ".section-heading, .section-note, .project-card, .xp-item, .skill-group, .about-content, .contact-content",
+    );
+    revealTargets.forEach((el) => el.classList.add("reveal"));
+    if (!("IntersectionObserver" in window)) {
+      revealTargets.forEach((el) => el.classList.add("in"));
+      return;
+    }
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("in");
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -8% 0px" },
+    );
+    revealTargets.forEach((el) => revealObserver.observe(el));
+
+    const navLinks = Array.from(root.querySelectorAll<HTMLAnchorElement>('nav a[href^="#"]'));
+    const sections = navLinks
+      .map((link) => document.getElementById(link.hash.slice(1)))
+      .filter((el): el is HTMLElement => el !== null);
+    const updateSpy = () => {
+      const mark = window.innerHeight * 0.45;
+      let current = sections[0];
+      sections.forEach((el) => {
+        if (el.getBoundingClientRect().top <= mark) current = el;
+      });
+      if (window.scrollY + window.innerHeight >= document.body.scrollHeight - 8) {
+        current = sections[sections.length - 1];
+      }
+      navLinks.forEach((link) => {
+        link.toggleAttribute("data-active", !!current && link.hash === `#${current.id}`);
+      });
+    };
+    updateSpy();
+    window.addEventListener("scroll", updateSpy, { passive: true });
+
+    return () => {
+      revealObserver.disconnect();
+      window.removeEventListener("scroll", updateSpy);
+    };
+  }, []);
+
   return (
     <div className="portfolio">
       <header className="site-header">
@@ -69,17 +126,16 @@ function Index() {
           </div>
           <h1 id="intro-title">
             A little curiosity.
-            <br />
-            A lot of{" "}
+            <br />A lot of{" "}
             <span className="code-word">
               code<span className="title-period">.</span>
             </span>
           </h1>
           <div className="intro-bottom">
             <p>
-              Hi, I'm Bren, a full-stack software engineer based in Berlin. I build web apps with
-              a focus on frontend and design. My latest project is Zero Fluency, a language-learning
-              app you can try without an account.
+              Hi, I'm Bren, a full-stack software engineer in Berlin. I build web apps, mostly
+              frontend and design. My latest is Zero Fluency, a language-learning app you can try
+              without an account.
             </p>
             <a className="primary-link" href="#work">
               Explore my work <ArrowDown size={18} />
@@ -93,7 +149,7 @@ function Index() {
             <span className="chip">React · TypeScript · Python</span>
           </div>
           <div className="intro-foot">
-            <span>THINK. BUILD. MAKE IT BETTER.</span>
+            <span>DUBLIN → BERLIN</span>
             <span aria-hidden="true">&lt; / &gt;</span>
           </div>
         </section>
@@ -105,33 +161,11 @@ function Index() {
             </h2>
             <span className="section-number">01 / SELECTED PROJECTS</span>
           </div>
-          <p className="section-note">
-            A language-learning product and six small experiments and tools.
-          </p>
+          <p className="section-note">One live product, eight small experiments.</p>
           <div className="project-grid">
             <article className="project-card project-card-featured">
               <div className="project-art art-first" aria-hidden="true">
-                <div className="mini-window">
-                  <div className="window-top">
-                    <i />
-                    <i />
-                    <i />
-                    <span>zerofluency.com</span>
-                  </div>
-                  <div className="window-body">
-                    <Code2 size={42} strokeWidth={1.4} />
-                    <span>
-                      5,000 words.
-                      <br />
-                      <strong>Four languages.</strong>
-                    </span>
-                    <div className="code-lines">
-                      <i />
-                      <i />
-                      <i />
-                    </div>
-                  </div>
-                </div>
+                <img src="/card-zero-fluency.jpg" alt="" loading="lazy" />
                 <span className="art-caption">GERMAN · FRENCH · SPANISH · IRISH</span>
               </div>
               <div className="project-info">
@@ -142,10 +176,10 @@ function Index() {
                 <Braces size={25} strokeWidth={1.4} />
               </div>
               <p>
-                A language-learning web app that teaches 5,000 frequency-ranked words per language
-                in German, French, Spanish and Irish through spaced repetition and pronunciation audio. Built with React (TanStack Start), TypeScript and Supabase.
-                Monitored with Sentry and tested through GitHub Actions
-                with sharded tests and browser smoke checks.
+                Teaches 5,000 frequency-ranked words per language, in German, French, Spanish and
+                Irish, with spaced repetition and pronunciation audio. Built with React (TanStack
+                Start), TypeScript and Supabase, monitored with Sentry, and tested in GitHub Actions
+                with sharded suites and browser smoke checks.
               </p>
               <div className="project-links">
                 <a href="https://zerofluency.com" target="_blank" rel="noopener noreferrer">
@@ -157,9 +191,7 @@ function Index() {
             <article className="project-card">
               <div className="project-art art-second" aria-hidden="true">
                 <span className="terminal-prefix">~/number-buddy</span>
-                <div className="big-braces">
-                  &#123;<span>=</span>&#125;
-                </div>
+                <img src="/card-number-buddy.jpg" alt="" loading="lazy" />
                 <span className="art-caption">A PLAYFUL CALCULATOR</span>
               </div>
               <div className="project-info">
@@ -170,9 +202,8 @@ function Index() {
                 <Terminal size={25} strokeWidth={1.4} />
               </div>
               <p>
-                A small, keyboard-friendly calculator with a playful streak. Built with React,
-                TanStack Start and Tailwind CSS 4, as an exercise in making an everyday tool feel
-                delightful.
+                A small keyboard-friendly calculator that doesn't take itself too seriously. React,
+                TanStack Start and Tailwind CSS 4.
               </p>
               <div className="project-links">
                 <a
@@ -188,9 +219,7 @@ function Index() {
             <article className="project-card">
               <div className="project-art art-third" aria-hidden="true">
                 <span className="terminal-prefix">~/knowyou</span>
-                <div className="big-braces">
-                  &#123;<span>?</span>&#125;
-                </div>
+                <img src="/card-knowyou.jpg" alt="" loading="lazy" />
                 <span className="art-caption">HOW WELL DO YOU KNOW YOUR FRIENDS?</span>
               </div>
               <div className="project-info">
@@ -219,9 +248,7 @@ function Index() {
             <article className="project-card">
               <div className="project-art art-fourth" aria-hidden="true">
                 <span className="terminal-prefix">~/my-ledger</span>
-                <div className="big-braces">
-                  &#123;<span>&#8364;</span>&#125;
-                </div>
+                <img src="/card-my-ledger.jpg" alt="" loading="lazy" />
                 <span className="art-caption">A PERSONAL FINANCE TRACKER</span>
               </div>
               <div className="project-info">
@@ -250,9 +277,7 @@ function Index() {
             <article className="project-card">
               <div className="project-art art-fifth" aria-hidden="true">
                 <span className="terminal-prefix">~/jobs-of-now</span>
-                <div className="big-braces">
-                  &#123;<span>&#10003;</span>&#125;
-                </div>
+                <img src="/card-jobs-of-now.jpg" alt="" loading="lazy" />
                 <span className="art-caption">A JOB SEARCH WORKSPACE</span>
               </div>
               <div className="project-info">
@@ -263,9 +288,9 @@ function Index() {
                 <Briefcase size={25} strokeWidth={1.4} />
               </div>
               <p>
-                A job search workspace for keeping track of opportunities: explore roles, save the
-                ones worth a closer look and give every application a next step. Built with React,
-                TypeScript and Tailwind CSS.
+                A workspace for keeping a job hunt organised: explore roles, save the ones worth a
+                closer look and give every application a next step. React, TypeScript and Tailwind
+                CSS.
               </p>
               <div className="project-links">
                 <a href="https://jobs-of-now.lovable.app" target="_blank" rel="noopener noreferrer">
@@ -277,9 +302,7 @@ function Index() {
             <article className="project-card">
               <div className="project-art art-sixth" aria-hidden="true">
                 <span className="terminal-prefix">~/yapcloak</span>
-                <div className="big-braces">
-                  &#123;<span>&#33;</span>&#125;
-                </div>
+                <img src="/card-yapcloak.jpg" alt="" loading="lazy" />
                 <span className="art-caption">ANONYMOUS Q&amp;A PARTY APP</span>
               </div>
               <div className="project-info">
@@ -304,9 +327,7 @@ function Index() {
             <article className="project-card">
               <div className="project-art art-seventh" aria-hidden="true">
                 <span className="terminal-prefix">~/wanderwort</span>
-                <div className="big-braces">
-                  &#123;<span>&#126;</span>&#125;
-                </div>
+                <img src="/card-wanderwort.jpg" alt="" loading="lazy" />
                 <span className="art-caption">EVERY STEP TELLS A STORY</span>
               </div>
               <div className="project-info">
@@ -317,9 +338,8 @@ function Index() {
                 <Footprints size={25} strokeWidth={1.4} />
               </div>
               <p>
-                A walking companion that turns a stroll through the city into a story hunt, with
-                German vocabulary woven into each tale. Built with React, TypeScript and React
-                Router. Currently a demo with sample walks around Berlin.
+                Turns a city stroll into a story hunt, with German vocabulary in each tale. React,
+                TypeScript and React Router. A demo for now, with sample walks around Berlin.
               </p>
               <div className="project-links">
                 <a
@@ -328,6 +348,54 @@ function Index() {
                   rel="noopener noreferrer"
                 >
                   wonderwalk-wordtrail.lovable.app <ArrowUpRight size={13} />
+                </a>
+              </div>
+            </article>
+
+            <article className="project-card">
+              <div className="project-art art-eighth" aria-hidden="true">
+                <span className="terminal-prefix">~/binary-blitz</span>
+                <img src="/card-binary-blitz.jpg" alt="" loading="lazy" />
+                <span className="art-caption">BINARY CONVERSION DRILLS</span>
+              </div>
+              <div className="project-info">
+                <div>
+                  <span className="project-label">LIVE / SIDE PROJECT</span>
+                  <h3>Binary Blitz</h3>
+                </div>
+                <Binary size={25} strokeWidth={1.4} />
+              </div>
+              <p>
+                A quiz game for sharpening binary conversions: ten questions a round, binary to
+                decimal and back, with streaks and levels. React, hosted on Cloudflare Pages.
+              </p>
+              <div className="project-links">
+                <a href="https://binary-blitz.pages.dev/" target="_blank" rel="noopener noreferrer">
+                  binary-blitz.pages.dev <ArrowUpRight size={13} />
+                </a>
+              </div>
+            </article>
+
+            <article className="project-card">
+              <div className="project-art art-ninth" aria-hidden="true">
+                <span className="terminal-prefix">~/mind-of-now</span>
+                <img src="/card-mind-of-now.jpg" alt="" loading="lazy" />
+                <span className="art-caption">A PRODUCTIVITY APP</span>
+              </div>
+              <div className="project-info">
+                <div>
+                  <span className="project-label">LIVE / SIDE PROJECT</span>
+                  <h3>Mind Of Now</h3>
+                </div>
+                <ListTodo size={25} strokeWidth={1.4} />
+              </div>
+              <p>
+                A task manager with search, filters, priorities, subtasks and recurring tasks, plus
+                an analytics view. Built with React and Vite.
+              </p>
+              <div className="project-links">
+                <a href="https://mind-of-now.lovable.app" target="_blank" rel="noopener noreferrer">
+                  mind-of-now.lovable.app <ArrowUpRight size={13} />
                 </a>
               </div>
             </article>
@@ -467,7 +535,7 @@ function Index() {
         </section>
 
         <section className="about-section" id="about" aria-labelledby="about-title">
-          <span className="section-number">04 / THE PERSON BEHIND THE CODE</span>
+          <span className="section-number">04 / ABOUT</span>
           <div className="about-content">
             <h2 id="about-title">
               Bren, behind
@@ -505,7 +573,8 @@ function Index() {
                 something<span>.</span>
               </h2>
               <p className="contact-copy">
-                I'm open to frontend and full-stack roles in Berlin or remotely. You can reach me on LinkedIn.
+                I'm open to frontend and full-stack roles, in Berlin or remote. You can reach me on
+                LinkedIn.
               </p>
             </div>
             <div className="contact-links">
@@ -531,7 +600,7 @@ function Index() {
       </main>
       <footer>
         <span>© 2026 Bren Mannion</span>
-        <span>Built with curiosity in Berlin.</span>
+        <span>Made in Berlin.</span>
         <a href="#home">
           Back to top <ArrowUpRight size={15} />
         </a>
