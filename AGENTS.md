@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Keep the initial portfolio as one static page in `src/routes/index.tsx`; it needs no stored data or sign-in.
+- Define portfolio colors and typography in `src/styles.css` with semantic tokens so the visual direction stays consistent.
+- Clearly label sample projects and never invent live project or contact links; real details come from the owner.
