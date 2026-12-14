@@ -11,6 +11,7 @@ import {
   Server,
   Wrench,
 } from "lucide-react";
+import githubActivity from "../lib/github-activity.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -217,8 +218,40 @@ function Index() {
                 </a>
               </div>
             </article>
+            <article className="project-card">
+              <div className="project-art pomo-art" aria-hidden="true">
+                <div className="pomo-art-face">
+                  <span>FOCUS</span>
+                  <strong>25:00</strong>
+                  <div className="pomo-art-ticks">
+                    <i />
+                    <i />
+                    <i />
+                    <i />
+                    <i />
+                  </div>
+                </div>
+              </div>
+              <div className="project-info">
+                <p className="project-label">Chrome extension</p>
+                <h2>Tuna Pomo</h2>
+                <p>
+                  A Pomodoro timer with 25-minute focus sessions and 5-minute breaks. The timer
+                  keeps running with the popup closed and sends a notification when time is up.
+                </p>
+                <a
+                  href="https://github.com/ionisingTuna/Tuna-Pomo"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  View on GitHub <ArrowUpRight size={13} />
+                </a>
+              </div>
+            </article>
           </div>
         </section>
+
+        <GitHubActivity />
 
         <section className="xp-section" id="experience" aria-labelledby="xp-title">
           <div className="section-heading">
@@ -428,5 +461,88 @@ function Index() {
         </a>
       </footer>
     </div>
+  );
+}
+
+const utcDate = new Intl.DateTimeFormat("en-GB", {
+  day: "numeric",
+  month: "short",
+  year: "numeric",
+  timeZone: "UTC",
+});
+const monthName = new Intl.DateTimeFormat("en-GB", { month: "short", timeZone: "UTC" });
+const formatCount = new Intl.NumberFormat("en-GB");
+
+function GitHubActivity() {
+  const { from, through, total, activeDays, publicRepos, levels } = githubActivity;
+  const start = new Date(from);
+  const offset = start.getUTCDay();
+  const columns = Math.ceil((offset + levels.length) / 7);
+  const markers = [0, 13, 26, 39].map((week) => {
+    const date = new Date(start.getTime());
+    date.setUTCDate(date.getUTCDate() + week * 7);
+    return { week, label: monthName.format(date) };
+  });
+  return (
+    <section className="github-section" aria-labelledby="github-title">
+      <div className="github-heading">
+        <h2 id="github-title">GitHub activity</h2>
+        <a href="https://github.com/ionisingTuna" target="_blank" rel="noopener noreferrer">
+          <Github size={15} aria-hidden="true" /> @ionisingTuna{" "}
+          <ArrowUpRight size={13} aria-hidden="true" />
+        </a>
+      </div>
+      <div className="github-panel">
+        <ul className="github-metrics">
+          <li>
+            <strong>{formatCount.format(total)}</strong> contributions
+          </li>
+          <li>
+            <strong>{formatCount.format(activeDays)}</strong> active days
+          </li>
+          <li>
+            <strong>{formatCount.format(publicRepos)}</strong> public repos
+          </li>
+        </ul>
+        <figure className="github-calendar">
+          <div className="github-months" aria-hidden="true">
+            {markers.map(({ week, label }) => (
+              <span key={week} style={{ insetInlineStart: `${(week / columns) * 100}%` }}>
+                {label}
+              </span>
+            ))}
+          </div>
+          <svg
+            viewBox={`0 0 ${columns * 12 - 2} 82`}
+            role="img"
+            aria-label="Daily GitHub contribution heatmap, oldest on the left, busiest days in darker orange"
+          >
+            {[...levels].map((level, i) => (
+              <rect
+                key={i}
+                data-level={level}
+                x={Math.floor((i + offset) / 7) * 12}
+                y={((i + offset) % 7) * 12}
+                width="10"
+                height="10"
+              />
+            ))}
+          </svg>
+          <figcaption className="github-caption">
+            <span>
+              Profile snapshot: <time dateTime={from}>{utcDate.format(start)}</time> to{" "}
+              <time dateTime={through}>{utcDate.format(new Date(through))}</time>
+            </span>
+            <span className="github-key" aria-hidden="true">
+              Less
+              {[0, 1, 2, 3, 4].map((level) => (
+                <i key={level} data-level={level} />
+              ))}
+              More
+            </span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
   );
 }
