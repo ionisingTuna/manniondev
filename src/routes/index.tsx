@@ -13,6 +13,10 @@ import {
 } from "lucide-react";
 import githubActivity from "../lib/github-activity.json";
 
+// Projects shown on the page, by key. Hidden projects stay in the repo with
+// all their copy and art; add a key back to this list to restore its card.
+const VISIBLE_PROJECTS: ReadonlySet<string> = new Set(["zero-fluency"]);
+
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
@@ -22,7 +26,10 @@ export const Route = createFileRoute("/")({
         content:
           "Portfolio of Bren Mannion, a full-stack software engineer in Berlin. Founder of Zero Fluency, a live language-learning app. React, TypeScript, Python.",
       },
-      { property: "og:title", content: "Bren Mannion - Full-Stack Software Engineer" },
+      {
+        property: "og:title",
+        content: "Bren Mannion - Full-Stack Software Engineer",
+      },
       {
         property: "og:description",
         content:
@@ -58,196 +65,229 @@ function Index() {
             </p>
           </div>
           <div className="project-grid">
-            <article className="project-card project-card-featured">
-              <div className="project-art" aria-hidden="true">
-                <img src="/card-zero-fluency.jpg" alt="" fetchPriority="high" />
-              </div>
-              <div className="project-info">
-                <p className="project-label">Featured project · Founder & engineer</p>
-                <h2>Zero Fluency</h2>
-                <p>
-                  Learn German, French, Spanish or Irish with frequency-ranked vocabulary, spaced
-                  repetition and pronunciation audio. Built with React, TypeScript and Supabase.
-                </p>
-                <a href="https://zerofluency.com" target="_blank" rel="noopener noreferrer">
-                  Open Zero Fluency <ArrowUpRight size={13} />
-                </a>
-              </div>
-            </article>
+            {VISIBLE_PROJECTS.has("zero-fluency") && (
+              <article className="project-card project-card-featured">
+                <div className="project-art" aria-hidden="true">
+                  <img src="/card-zero-fluency.jpg" alt="" fetchPriority="high" />
+                </div>
+                <div className="project-info">
+                  <p className="project-label">Featured project · Founder & engineer</p>
+                  <h2>Zero Fluency</h2>
+                  <p>
+                    Learn German, French, Spanish or Irish with frequency-ranked vocabulary, spaced
+                    repetition and pronunciation audio. Built with React, TypeScript and Supabase.
+                  </p>
+                  <a href="https://zerofluency.com" target="_blank" rel="noopener noreferrer">
+                    Open Zero Fluency <ArrowUpRight size={13} />
+                  </a>
+                </div>
+              </article>
+            )}
 
-            <article className="project-card">
-              <div className="project-art" aria-hidden="true">
-                <img src="/card-number-buddy.jpg" alt="" loading="lazy" />
-              </div>
-              <div className="project-info">
-                <p className="project-label">Calculator</p>
-                <h2>Number Buddy</h2>
-                <p>
-                  A keyboard-friendly calculator built with React, TanStack Start and Tailwind CSS.
-                </p>
-                <a
-                  href="https://number-buddy-46.lovable.app"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Open Number Buddy <ArrowUpRight size={13} />
-                </a>
-              </div>
-            </article>
+            {VISIBLE_PROJECTS.has("number-buddy") && (
+              <article className="project-card">
+                <div className="project-art" aria-hidden="true">
+                  <img src="/card-number-buddy.jpg" alt="" loading="lazy" />
+                </div>
+                <div className="project-info">
+                  <p className="project-label">Calculator</p>
+                  <h2>Number Buddy</h2>
+                  <p>
+                    A keyboard-friendly calculator built with React, TanStack Start and Tailwind
+                    CSS.
+                  </p>
+                  <a
+                    href="https://number-buddy-46.lovable.app"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Open Number Buddy <ArrowUpRight size={13} />
+                  </a>
+                </div>
+              </article>
+            )}
 
-            <article className="project-card">
-              <div className="project-art" aria-hidden="true">
-                <img src="/card-knowyou.jpg" alt="" loading="lazy" />
-              </div>
-              <div className="project-info">
-                <p className="project-label">Quiz maker</p>
-                <h2>KnowYou</h2>
-                <p>
-                  Make a quiz for friends and see how well they know you. Runs entirely in the
-                  browser.
-                </p>
-                <a
-                  href="https://know-your-mates.lovable.app"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Open KnowYou <ArrowUpRight size={13} />
-                </a>
-              </div>
-            </article>
+            {VISIBLE_PROJECTS.has("knowyou") && (
+              <article className="project-card">
+                <div className="project-art" aria-hidden="true">
+                  <img src="/card-knowyou.jpg" alt="" loading="lazy" />
+                </div>
+                <div className="project-info">
+                  <p className="project-label">Quiz maker</p>
+                  <h2>KnowYou</h2>
+                  <p>
+                    Make a quiz for friends and see how well they know you. Runs entirely in the
+                    browser.
+                  </p>
+                  <a
+                    href="https://know-your-mates.lovable.app"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Open KnowYou <ArrowUpRight size={13} />
+                  </a>
+                </div>
+              </article>
+            )}
 
-            <article className="project-card">
-              <div className="project-art" aria-hidden="true">
-                <img src="/card-my-ledger.jpg" alt="" loading="lazy" />
-              </div>
-              <div className="project-info">
-                <p className="project-label">Personal finance</p>
-                <h2>My Ledger</h2>
-                <p>Track income and expenses in euros, with entries saved in the browser.</p>
-                <a
-                  href="https://tidy-tally-trail.lovable.app"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Open My Ledger <ArrowUpRight size={13} />
-                </a>
-              </div>
-            </article>
+            {VISIBLE_PROJECTS.has("my-ledger") && (
+              <article className="project-card">
+                <div className="project-art" aria-hidden="true">
+                  <img src="/card-my-ledger.jpg" alt="" loading="lazy" />
+                </div>
+                <div className="project-info">
+                  <p className="project-label">Personal finance</p>
+                  <h2>My Ledger</h2>
+                  <p>Track income and expenses in euros, with entries saved in the browser.</p>
+                  <a
+                    href="https://tidy-tally-trail.lovable.app"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Open My Ledger <ArrowUpRight size={13} />
+                  </a>
+                </div>
+              </article>
+            )}
 
-            <article className="project-card">
-              <div className="project-art" aria-hidden="true">
-                <img src="/card-jobs-of-now.jpg" alt="" loading="lazy" />
-              </div>
-              <div className="project-info">
-                <p className="project-label">Job search</p>
-                <h2>Jobs Of Now</h2>
-                <p>
-                  Find roles, save the ones worth a closer look and keep track of what to do next.
-                </p>
-                <a href="https://jobs-of-now.lovable.app" target="_blank" rel="noopener noreferrer">
-                  Open Jobs Of Now <ArrowUpRight size={13} />
-                </a>
-              </div>
-            </article>
+            {VISIBLE_PROJECTS.has("jobs-of-now") && (
+              <article className="project-card">
+                <div className="project-art" aria-hidden="true">
+                  <img src="/card-jobs-of-now.jpg" alt="" loading="lazy" />
+                </div>
+                <div className="project-info">
+                  <p className="project-label">Job search</p>
+                  <h2>Jobs Of Now</h2>
+                  <p>
+                    Find roles, save the ones worth a closer look and keep track of what to do next.
+                  </p>
+                  <a
+                    href="https://jobs-of-now.lovable.app"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Open Jobs Of Now <ArrowUpRight size={13} />
+                  </a>
+                </div>
+              </article>
+            )}
 
-            <article className="project-card">
-              <div className="project-art" aria-hidden="true">
-                <img src="/card-yapcloak.jpg" alt="" loading="lazy" />
-              </div>
-              <div className="project-info">
-                <p className="project-label">Anonymous Q&A</p>
-                <h2>Yap Cloak</h2>
-                <p>Create a room for anonymous questions, with real-time votes and reactions.</p>
-                <a href="https://yapcloak.xyz" target="_blank" rel="noopener noreferrer">
-                  Open Yap Cloak <ArrowUpRight size={13} />
-                </a>
-              </div>
-            </article>
+            {VISIBLE_PROJECTS.has("yapcloak") && (
+              <article className="project-card">
+                <div className="project-art" aria-hidden="true">
+                  <img src="/card-yapcloak.jpg" alt="" loading="lazy" />
+                </div>
+                <div className="project-info">
+                  <p className="project-label">Anonymous Q&A</p>
+                  <h2>Yap Cloak</h2>
+                  <p>Create a room for anonymous questions, with real-time votes and reactions.</p>
+                  <a href="https://yapcloak.xyz" target="_blank" rel="noopener noreferrer">
+                    Open Yap Cloak <ArrowUpRight size={13} />
+                  </a>
+                </div>
+              </article>
+            )}
 
-            <article className="project-card">
-              <div className="project-art" aria-hidden="true">
-                <img src="/card-wanderwort.jpg" alt="" loading="lazy" />
-              </div>
-              <div className="project-info">
-                <p className="project-label">Walking demo</p>
-                <h2>Wanderwort</h2>
-                <p>
-                  Explore sample walks in Berlin, with a short story and German words to learn along
-                  the way.
-                </p>
-                <a
-                  href="https://wonderwalk-wordtrail.lovable.app"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Open Wanderwort <ArrowUpRight size={13} />
-                </a>
-              </div>
-            </article>
+            {VISIBLE_PROJECTS.has("wanderwort") && (
+              <article className="project-card">
+                <div className="project-art" aria-hidden="true">
+                  <img src="/card-wanderwort.jpg" alt="" loading="lazy" />
+                </div>
+                <div className="project-info">
+                  <p className="project-label">Walking demo</p>
+                  <h2>Wanderwort</h2>
+                  <p>
+                    Explore sample walks in Berlin, with a short story and German words to learn
+                    along the way.
+                  </p>
+                  <a
+                    href="https://wonderwalk-wordtrail.lovable.app"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Open Wanderwort <ArrowUpRight size={13} />
+                  </a>
+                </div>
+              </article>
+            )}
 
-            <article className="project-card">
-              <div className="project-art" aria-hidden="true">
-                <img src="/card-binary-blitz.jpg" alt="" loading="lazy" />
-              </div>
-              <div className="project-info">
-                <p className="project-label">Quiz game</p>
-                <h2>Binary Blitz</h2>
-                <p>
-                  Practise converting between binary and decimal in ten-question rounds, with
-                  streaks and levels.
-                </p>
-                <a href="https://binary-blitz.pages.dev/" target="_blank" rel="noopener noreferrer">
-                  Open Binary Blitz <ArrowUpRight size={13} />
-                </a>
-              </div>
-            </article>
+            {VISIBLE_PROJECTS.has("binary-blitz") && (
+              <article className="project-card">
+                <div className="project-art" aria-hidden="true">
+                  <img src="/card-binary-blitz.jpg" alt="" loading="lazy" />
+                </div>
+                <div className="project-info">
+                  <p className="project-label">Quiz game</p>
+                  <h2>Binary Blitz</h2>
+                  <p>
+                    Practise converting between binary and decimal in ten-question rounds, with
+                    streaks and levels.
+                  </p>
+                  <a
+                    href="https://binary-blitz.pages.dev/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Open Binary Blitz <ArrowUpRight size={13} />
+                  </a>
+                </div>
+              </article>
+            )}
 
-            <article className="project-card">
-              <div className="project-art" aria-hidden="true">
-                <img src="/card-mind-of-now.jpg" alt="" loading="lazy" />
-              </div>
-              <div className="project-info">
-                <p className="project-label">Task manager</p>
-                <h2>Mind Of Now</h2>
-                <p>
-                  Organise tasks with priorities, subtasks, recurring tasks and a view of your
-                  activity.
-                </p>
-                <a href="https://mind-of-now.lovable.app" target="_blank" rel="noopener noreferrer">
-                  Open Mind Of Now <ArrowUpRight size={13} />
-                </a>
-              </div>
-            </article>
-            <article className="project-card">
-              <div className="project-art pomo-art" aria-hidden="true">
-                <div className="pomo-art-face">
-                  <span>FOCUS</span>
-                  <strong>25:00</strong>
-                  <div className="pomo-art-ticks">
-                    <i />
-                    <i />
-                    <i />
-                    <i />
-                    <i />
+            {VISIBLE_PROJECTS.has("mind-of-now") && (
+              <article className="project-card">
+                <div className="project-art" aria-hidden="true">
+                  <img src="/card-mind-of-now.jpg" alt="" loading="lazy" />
+                </div>
+                <div className="project-info">
+                  <p className="project-label">Task manager</p>
+                  <h2>Mind Of Now</h2>
+                  <p>
+                    Organise tasks with priorities, subtasks, recurring tasks and a view of your
+                    activity.
+                  </p>
+                  <a
+                    href="https://mind-of-now.lovable.app"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Open Mind Of Now <ArrowUpRight size={13} />
+                  </a>
+                </div>
+              </article>
+            )}
+            {VISIBLE_PROJECTS.has("tuna-pomo") && (
+              <article className="project-card">
+                <div className="project-art pomo-art" aria-hidden="true">
+                  <div className="pomo-art-face">
+                    <span>FOCUS</span>
+                    <strong>25:00</strong>
+                    <div className="pomo-art-ticks">
+                      <i />
+                      <i />
+                      <i />
+                      <i />
+                      <i />
+                    </div>
                   </div>
                 </div>
-              </div>
-              <div className="project-info">
-                <p className="project-label">Chrome extension</p>
-                <h2>Tuna Pomo</h2>
-                <p>
-                  A Pomodoro timer with 25-minute focus sessions and 5-minute breaks. The timer
-                  keeps running with the popup closed and sends a notification when time is up.
-                </p>
-                <a
-                  href="https://github.com/ionisingTuna/Tuna-Pomo"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  View on GitHub <ArrowUpRight size={13} />
-                </a>
-              </div>
-            </article>
+                <div className="project-info">
+                  <p className="project-label">Chrome extension</p>
+                  <h2>Tuna Pomo</h2>
+                  <p>
+                    A Pomodoro timer with 25-minute focus sessions and 5-minute breaks. The timer
+                    keeps running with the popup closed and sends a notification when time is up.
+                  </p>
+                  <a
+                    href="https://github.com/ionisingTuna/Tuna-Pomo"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    View on GitHub <ArrowUpRight size={13} />
+                  </a>
+                </div>
+              </article>
+            )}
           </div>
         </section>
 
@@ -470,7 +510,10 @@ const utcDate = new Intl.DateTimeFormat("en-GB", {
   year: "numeric",
   timeZone: "UTC",
 });
-const monthName = new Intl.DateTimeFormat("en-GB", { month: "short", timeZone: "UTC" });
+const monthName = new Intl.DateTimeFormat("en-GB", {
+  month: "short",
+  timeZone: "UTC",
+});
 const formatCount = new Intl.NumberFormat("en-GB");
 
 function GitHubActivity() {
