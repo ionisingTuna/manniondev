@@ -365,13 +365,13 @@ function Index() {
               </p>
               <p className="muted-copy">
                 Frontend and design are where I have the most fun, but I'm comfortable across the
-                stack. Native English, B2 German. Studied computer science at Dublin City University.
+                stack. Studied computer science at Dublin City University.
               </p>
               <span className="about-tag">
                 <Code2 size={16} /> Software development
               </span>
               <span className="about-tag">
-                <Languages size={16} /> EN native · DE B2
+                <Languages size={16} /> English and German
               </span>
             </div>
           </div>
