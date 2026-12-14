@@ -257,6 +257,10 @@ footer { padding: 25px 0 30px; border-top: 1px solid var(--border); display: fle
 .project-card-featured .project-art { height: 240px; }
 .project-card-featured > p { max-width: 640px; }
 .art-third { background: oklch(0.6 0.118 184.704); color: var(--art-foreground); }
+.art-fourth { background: oklch(0.55 0.11 155); color: var(--art-foreground); }
+.art-fifth { background: oklch(0.5 0.12 290); color: var(--art-foreground); }
+.art-sixth { background: oklch(0.45 0.09 250); color: var(--art-foreground); }
+.art-seventh { background: oklch(0.55 0.14 350); color: var(--art-foreground); }
 .project-links { display: flex; gap: 18px; margin-top: 14px; }
 .project-links a { display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-display); font-size: 12px; letter-spacing: 0.4px; border-bottom: 1px solid var(--primary); padding-bottom: 2px; }
 .project-links a:hover { color: var(--primary); }
