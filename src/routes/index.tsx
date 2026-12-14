@@ -73,11 +73,9 @@ function Index() {
           </h1>
           <div className="intro-bottom">
             <p>
-              Hi, I'm Bren, a full-stack software engineer based in Berlin.
-              <br />
-              I build fast, thoughtful web apps. Most recently Zero Fluency,
-              <br />
-              a language-learning app you can try without an account.
+              Hi, I'm Bren, a full-stack software engineer based in Berlin. I build web apps with
+              a focus on frontend and design. My latest project is Zero Fluency, a language-learning
+              app you can try without an account.
             </p>
             <a className="primary-link" href="#work">
               Explore my work <ArrowDown size={18} />
