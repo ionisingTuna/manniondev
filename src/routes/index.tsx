@@ -1,24 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect } from "react";
 import {
-  ArrowDown,
   ArrowUpRight,
-  Binary,
   BookOpen,
-  Braces,
   Code2,
   Github,
   Globe,
   Languages,
   Linkedin,
-  ListTodo,
   Palette,
   Server,
-  Briefcase,
-  MessageCircleQuestion,
-  Footprints,
-  Terminal,
-  Wallet,
   Wrench,
 } from "lucide-react";
 
@@ -45,360 +35,185 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    const root = document.querySelector(".portfolio");
-    if (!root) return;
-    root.classList.add("motion-ok");
-
-    const revealTargets = root.querySelectorAll(
-      ".section-heading, .section-note, .project-card, .xp-item, .skill-group, .about-content, .contact-content",
-    );
-    revealTargets.forEach((el) => el.classList.add("reveal"));
-    if (!("IntersectionObserver" in window)) {
-      revealTargets.forEach((el) => el.classList.add("in"));
-      return;
-    }
-    const revealObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("in");
-            revealObserver.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.12, rootMargin: "0px 0px -8% 0px" },
-    );
-    revealTargets.forEach((el) => revealObserver.observe(el));
-
-    const navLinks = Array.from(root.querySelectorAll<HTMLAnchorElement>('nav a[href^="#"]'));
-    const sections = navLinks
-      .map((link) => document.getElementById(link.hash.slice(1)))
-      .filter((el): el is HTMLElement => el !== null);
-    const updateSpy = () => {
-      const mark = window.innerHeight * 0.45;
-      let current = sections[0];
-      sections.forEach((el) => {
-        if (el.getBoundingClientRect().top <= mark) current = el;
-      });
-      if (window.scrollY + window.innerHeight >= document.body.scrollHeight - 8) {
-        current = sections[sections.length - 1];
-      }
-      navLinks.forEach((link) => {
-        link.toggleAttribute("data-active", !!current && link.hash === `#${current.id}`);
-      });
-    };
-    updateSpy();
-    window.addEventListener("scroll", updateSpy, { passive: true });
-
-    return () => {
-      revealObserver.disconnect();
-      window.removeEventListener("scroll", updateSpy);
-    };
-  }, []);
-
   return (
-    <div className="portfolio">
+    <div className="portfolio" id="home">
       <header className="site-header">
         <a className="wordmark" href="#home" aria-label="Bren Mannion, back to top">
-          bren<span>.</span>
+          Bren Mannion
         </a>
         <nav aria-label="Main navigation">
-          <a href="#work">
-            Work <ArrowUpRight size={14} />
-          </a>
-          <a href="#experience">
-            Experience <ArrowUpRight size={14} />
-          </a>
-          <a href="#about">
-            About <ArrowUpRight size={14} />
-          </a>
-          <a href="#contact">
-            Contact <ArrowUpRight size={14} />
-          </a>
+          <a href="#work">Work</a>
+          <a href="#experience">Experience</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
         </nav>
       </header>
       <main>
-        <section className="intro" id="home" aria-labelledby="intro-title">
-          <div className="eyebrow">
-            <span className="status-dot" /> BREN MANNION / FULL-STACK SOFTWARE ENGINEER
-          </div>
-          <h1 id="intro-title">
-            A little curiosity.
-            <br />A lot of{" "}
-            <span className="code-word">
-              code<span className="title-period">.</span>
-            </span>
-          </h1>
-          <div className="intro-bottom">
-            <p>
-              Hi, I'm Bren, a full-stack software engineer in Berlin. I build web apps, mostly
-              frontend and design. My latest is Zero Fluency, a language-learning app you can try
-              without an account.
-            </p>
-            <a className="primary-link" href="#work">
-              Explore my work <ArrowDown size={18} />
-            </a>
-          </div>
-          <div className="chip-row">
-            <span className="chip">
-              <span className="status-dot status-dot-available" /> Available for work
-            </span>
-            <span className="chip">Berlin, Germany</span>
-            <span className="chip">React · TypeScript · Python</span>
-          </div>
-          <div className="intro-foot">
-            <span>DUBLIN → BERLIN</span>
-            <span aria-hidden="true">&lt; / &gt;</span>
-          </div>
-        </section>
-
         <section className="work-section" id="work" aria-labelledby="work-title">
-          <div className="section-heading">
-            <h2 id="work-title">
-              The work<span>.</span>
-            </h2>
-            <span className="section-number">01 / SELECTED PROJECTS</span>
+          <div className="work-heading">
+            <h1 id="work-title">Selected work</h1>
+            <p>
+              Full-stack software engineer based in Berlin, with a focus on frontend and design.
+            </p>
           </div>
-          <p className="section-note">One live product, eight small experiments.</p>
           <div className="project-grid">
             <article className="project-card project-card-featured">
-              <div className="project-art art-first" aria-hidden="true">
-                <img src="/card-zero-fluency.jpg" alt="" loading="lazy" />
-                <span className="art-caption">GERMAN · FRENCH · SPANISH · IRISH</span>
+              <div className="project-art" aria-hidden="true">
+                <img src="/card-zero-fluency.jpg" alt="" fetchPriority="high" />
               </div>
               <div className="project-info">
-                <div>
-                  <span className="project-label">
-                    LIVE PRODUCT / FOUNDER & FULL-STACK ENGINEER
-                  </span>
-                  <h3>Zero Fluency</h3>
-                </div>
-                <Braces size={25} strokeWidth={1.4} />
-              </div>
-              <p>
-                Teaches 5,000 frequency-ranked words per language, in German, French, Spanish and
-                Irish, with spaced repetition and pronunciation audio. Built with React (TanStack
-                Start), TypeScript and Supabase, monitored with Sentry, and tested in GitHub Actions
-                with sharded suites and browser smoke checks.
-              </p>
-              <div className="project-links">
+                <p className="project-label">Featured project · Founder & engineer</p>
+                <h2>Zero Fluency</h2>
+                <p>
+                  Learn German, French, Spanish or Irish with frequency-ranked vocabulary, spaced
+                  repetition and pronunciation audio. Built with React, TypeScript and Supabase.
+                </p>
                 <a href="https://zerofluency.com" target="_blank" rel="noopener noreferrer">
-                  zerofluency.com <ArrowUpRight size={13} />
+                  Open Zero Fluency <ArrowUpRight size={13} />
                 </a>
               </div>
             </article>
 
             <article className="project-card">
-              <div className="project-art art-second" aria-hidden="true">
-                <span className="terminal-prefix">~/number-buddy</span>
+              <div className="project-art" aria-hidden="true">
                 <img src="/card-number-buddy.jpg" alt="" loading="lazy" />
-                <span className="art-caption">A PLAYFUL CALCULATOR</span>
               </div>
               <div className="project-info">
-                <div>
-                  <span className="project-label">LIVE / SIDE PROJECT</span>
-                  <h3>Number Buddy</h3>
-                </div>
-                <Terminal size={25} strokeWidth={1.4} />
-              </div>
-              <p>
-                A small keyboard-friendly calculator that doesn't take itself too seriously. React,
-                TanStack Start and Tailwind CSS 4.
-              </p>
-              <div className="project-links">
+                <p className="project-label">Calculator</p>
+                <h2>Number Buddy</h2>
+                <p>
+                  A keyboard-friendly calculator built with React, TanStack Start and Tailwind CSS.
+                </p>
                 <a
                   href="https://number-buddy-46.lovable.app"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  number-buddy-46.lovable.app <ArrowUpRight size={13} />
+                  Open Number Buddy <ArrowUpRight size={13} />
                 </a>
               </div>
             </article>
 
             <article className="project-card">
-              <div className="project-art art-third" aria-hidden="true">
-                <span className="terminal-prefix">~/knowyou</span>
+              <div className="project-art" aria-hidden="true">
                 <img src="/card-knowyou.jpg" alt="" loading="lazy" />
-                <span className="art-caption">HOW WELL DO YOU KNOW YOUR FRIENDS?</span>
               </div>
               <div className="project-info">
-                <div>
-                  <span className="project-label">LIVE / SIDE PROJECT</span>
-                  <h3>KnowYou</h3>
-                </div>
-                <Terminal size={25} strokeWidth={1.4} />
-              </div>
-              <p>
-                A quiz app for friends: write the facts only a real friend would know, let them take
-                the quiz, then face the score. React and TanStack Start, client-side only, no
-                backend to maintain.
-              </p>
-              <div className="project-links">
+                <p className="project-label">Quiz maker</p>
+                <h2>KnowYou</h2>
+                <p>
+                  Make a quiz for friends and see how well they know you. Runs entirely in the
+                  browser.
+                </p>
                 <a
                   href="https://know-your-mates.lovable.app"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  know-your-mates.lovable.app <ArrowUpRight size={13} />
+                  Open KnowYou <ArrowUpRight size={13} />
                 </a>
               </div>
             </article>
 
             <article className="project-card">
-              <div className="project-art art-fourth" aria-hidden="true">
-                <span className="terminal-prefix">~/my-ledger</span>
+              <div className="project-art" aria-hidden="true">
                 <img src="/card-my-ledger.jpg" alt="" loading="lazy" />
-                <span className="art-caption">A PERSONAL FINANCE TRACKER</span>
               </div>
               <div className="project-info">
-                <div>
-                  <span className="project-label">LIVE / SIDE PROJECT</span>
-                  <h3>My Ledger</h3>
-                </div>
-                <Wallet size={25} strokeWidth={1.4} />
-              </div>
-              <p>
-                A personal finance tracker that keeps a running ledger of income and expenses.
-                Euro-first, with entries saved in the browser so they survive a refresh. Built with
-                React, Vite and Tailwind CSS, with unit tests around the persistence layer.
-              </p>
-              <div className="project-links">
+                <p className="project-label">Personal finance</p>
+                <h2>My Ledger</h2>
+                <p>Track income and expenses in euros, with entries saved in the browser.</p>
                 <a
                   href="https://tidy-tally-trail.lovable.app"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  tidy-tally-trail.lovable.app <ArrowUpRight size={13} />
+                  Open My Ledger <ArrowUpRight size={13} />
                 </a>
               </div>
             </article>
 
             <article className="project-card">
-              <div className="project-art art-fifth" aria-hidden="true">
-                <span className="terminal-prefix">~/jobs-of-now</span>
+              <div className="project-art" aria-hidden="true">
                 <img src="/card-jobs-of-now.jpg" alt="" loading="lazy" />
-                <span className="art-caption">A JOB SEARCH WORKSPACE</span>
               </div>
               <div className="project-info">
-                <div>
-                  <span className="project-label">LIVE / SIDE PROJECT</span>
-                  <h3>Jobs Of Now</h3>
-                </div>
-                <Briefcase size={25} strokeWidth={1.4} />
-              </div>
-              <p>
-                A workspace for keeping a job hunt organised: explore roles, save the ones worth a
-                closer look and give every application a next step. React, TypeScript and Tailwind
-                CSS.
-              </p>
-              <div className="project-links">
+                <p className="project-label">Job search</p>
+                <h2>Jobs Of Now</h2>
+                <p>
+                  Find roles, save the ones worth a closer look and keep track of what to do next.
+                </p>
                 <a href="https://jobs-of-now.lovable.app" target="_blank" rel="noopener noreferrer">
-                  jobs-of-now.lovable.app <ArrowUpRight size={13} />
+                  Open Jobs Of Now <ArrowUpRight size={13} />
                 </a>
               </div>
             </article>
 
             <article className="project-card">
-              <div className="project-art art-sixth" aria-hidden="true">
-                <span className="terminal-prefix">~/yapcloak</span>
+              <div className="project-art" aria-hidden="true">
                 <img src="/card-yapcloak.jpg" alt="" loading="lazy" />
-                <span className="art-caption">ANONYMOUS Q&amp;A PARTY APP</span>
               </div>
               <div className="project-info">
-                <div>
-                  <span className="project-label">LIVE / SIDE PROJECT</span>
-                  <h3>Yap Cloak</h3>
-                </div>
-                <MessageCircleQuestion size={25} strokeWidth={1.4} />
-              </div>
-              <p>
-                An anonymous Q&amp;A party app: create a room, share the code and let everyone ask
-                and answer without names attached. Built with React, TypeScript, Tailwind CSS and
-                Supabase, with real-time votes and reactions.
-              </p>
-              <div className="project-links">
+                <p className="project-label">Anonymous Q&A</p>
+                <h2>Yap Cloak</h2>
+                <p>Create a room for anonymous questions, with real-time votes and reactions.</p>
                 <a href="https://yapcloak.xyz" target="_blank" rel="noopener noreferrer">
-                  yapcloak.xyz <ArrowUpRight size={13} />
+                  Open Yap Cloak <ArrowUpRight size={13} />
                 </a>
               </div>
             </article>
 
             <article className="project-card">
-              <div className="project-art art-seventh" aria-hidden="true">
-                <span className="terminal-prefix">~/wanderwort</span>
+              <div className="project-art" aria-hidden="true">
                 <img src="/card-wanderwort.jpg" alt="" loading="lazy" />
-                <span className="art-caption">EVERY STEP TELLS A STORY</span>
               </div>
               <div className="project-info">
-                <div>
-                  <span className="project-label">LIVE DEMO / SIDE PROJECT</span>
-                  <h3>Wanderwort</h3>
-                </div>
-                <Footprints size={25} strokeWidth={1.4} />
-              </div>
-              <p>
-                Turns a city stroll into a story hunt, with German vocabulary in each tale. React,
-                TypeScript and React Router. A demo for now, with sample walks around Berlin.
-              </p>
-              <div className="project-links">
+                <p className="project-label">Walking demo</p>
+                <h2>Wanderwort</h2>
+                <p>
+                  Explore sample walks in Berlin, with a short story and German words to learn along
+                  the way.
+                </p>
                 <a
                   href="https://wonderwalk-wordtrail.lovable.app"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  wonderwalk-wordtrail.lovable.app <ArrowUpRight size={13} />
+                  Open Wanderwort <ArrowUpRight size={13} />
                 </a>
               </div>
             </article>
 
             <article className="project-card">
-              <div className="project-art art-eighth" aria-hidden="true">
-                <span className="terminal-prefix">~/binary-blitz</span>
+              <div className="project-art" aria-hidden="true">
                 <img src="/card-binary-blitz.jpg" alt="" loading="lazy" />
-                <span className="art-caption">BINARY CONVERSION DRILLS</span>
               </div>
               <div className="project-info">
-                <div>
-                  <span className="project-label">LIVE / SIDE PROJECT</span>
-                  <h3>Binary Blitz</h3>
-                </div>
-                <Binary size={25} strokeWidth={1.4} />
-              </div>
-              <p>
-                A quiz game for sharpening binary conversions: ten questions a round, binary to
-                decimal and back, with streaks and levels. React, hosted on Cloudflare Pages.
-              </p>
-              <div className="project-links">
+                <p className="project-label">Quiz game</p>
+                <h2>Binary Blitz</h2>
+                <p>
+                  Practise converting between binary and decimal in ten-question rounds, with
+                  streaks and levels.
+                </p>
                 <a href="https://binary-blitz.pages.dev/" target="_blank" rel="noopener noreferrer">
-                  binary-blitz.pages.dev <ArrowUpRight size={13} />
+                  Open Binary Blitz <ArrowUpRight size={13} />
                 </a>
               </div>
             </article>
 
             <article className="project-card">
-              <div className="project-art art-ninth" aria-hidden="true">
-                <span className="terminal-prefix">~/mind-of-now</span>
+              <div className="project-art" aria-hidden="true">
                 <img src="/card-mind-of-now.jpg" alt="" loading="lazy" />
-                <span className="art-caption">A PRODUCTIVITY APP</span>
               </div>
               <div className="project-info">
-                <div>
-                  <span className="project-label">LIVE / SIDE PROJECT</span>
-                  <h3>Mind Of Now</h3>
-                </div>
-                <ListTodo size={25} strokeWidth={1.4} />
-              </div>
-              <p>
-                A task manager with search, filters, priorities, subtasks and recurring tasks, plus
-                an analytics view. Built with React and Vite.
-              </p>
-              <div className="project-links">
+                <p className="project-label">Task manager</p>
+                <h2>Mind Of Now</h2>
+                <p>
+                  Organise tasks with priorities, subtasks, recurring tasks and a view of your
+                  activity.
+                </p>
                 <a href="https://mind-of-now.lovable.app" target="_blank" rel="noopener noreferrer">
-                  mind-of-now.lovable.app <ArrowUpRight size={13} />
+                  Open Mind Of Now <ArrowUpRight size={13} />
                 </a>
               </div>
             </article>
@@ -407,10 +222,7 @@ function Index() {
 
         <section className="xp-section" id="experience" aria-labelledby="xp-title">
           <div className="section-heading">
-            <h2 id="xp-title">
-              Experience<span>.</span>
-            </h2>
-            <span className="section-number">02 / WHERE I'VE WORKED</span>
+            <h2 id="xp-title">Experience</h2>
           </div>
           <div className="xp-list">
             <article className="xp-item">
@@ -498,10 +310,7 @@ function Index() {
 
         <section className="skills-section" id="skills" aria-labelledby="skills-title">
           <div className="section-heading">
-            <h2 id="skills-title">
-              The toolbox<span>.</span>
-            </h2>
-            <span className="section-number">03 / SKILLS</span>
+            <h2 id="skills-title">Skills</h2>
           </div>
           <div className="skills-grid">
             <div className="skill-group">
@@ -541,13 +350,8 @@ function Index() {
         </section>
 
         <section className="about-section" id="about" aria-labelledby="about-title">
-          <span className="section-number">04 / ABOUT</span>
           <div className="about-content">
-            <h2 id="about-title">
-              Bren, behind
-              <br />
-              the brackets<span>.</span>
-            </h2>
+            <h2 id="about-title">About</h2>
             <div>
               <p>
                 I'm Bren Mannion, an Irish software engineer living in Berlin. I've spent three-plus
@@ -584,14 +388,9 @@ function Index() {
         </section>
 
         <section className="contact-section" id="contact" aria-labelledby="contact-title">
-          <span className="section-number">05 / GET IN TOUCH</span>
           <div className="contact-content">
             <div>
-              <h2 id="contact-title">
-                Let's build
-                <br />
-                something<span>.</span>
-              </h2>
+              <h2 id="contact-title">Contact</h2>
               <p className="contact-copy">
                 I'm open to frontend and full-stack roles, in Berlin or remote. You can reach me on
                 LinkedIn.
@@ -624,7 +423,6 @@ function Index() {
       </main>
       <footer>
         <span>© 2026 Bren Mannion</span>
-        <span>Made in Berlin.</span>
         <a href="#home">
           Back to top <ArrowUpRight size={15} />
         </a>
