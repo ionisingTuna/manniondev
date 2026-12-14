@@ -300,6 +300,8 @@ footer { padding: 25px 0 30px; border-top: 1px solid var(--border); display: fle
 .skill-group ul { margin-top: 16px; display: grid; gap: 8px; list-style: none; padding: 0; }
 .skill-group li { font-size: 13px; color: var(--muted-foreground); }
 .about-tag { margin: 0 8px 8px 0; }
+.codewars-badge { display: block; margin-top: 14px; }
+.codewars-badge img { display: block; width: 100%; max-width: 400px; height: auto; }
 .contact-section { border-top: 1px solid var(--border); padding: 44px 0; }
 .contact-content { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 25px; align-items: start; }
 .contact-copy { font-size: 15px; line-height: 1.8; max-width: 450px; color: var(--muted-foreground); margin-top: 18px; }
