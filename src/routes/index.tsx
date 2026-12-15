@@ -15,7 +15,7 @@ import githubActivity from "../lib/github-activity.json";
 
 // Projects shown on the page, by key. Hidden projects stay in the repo with
 // all their copy and art; add a key back to this list to restore its card.
-const VISIBLE_PROJECTS: ReadonlySet<string> = new Set(["zero-fluency"]);
+const VISIBLE_PROJECTS: ReadonlySet<string> = new Set(["zero-fluency", "jobs-of-now"]);
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -161,12 +161,8 @@ function Index() {
                   <p>
                     Find roles, save the ones worth a closer look and keep track of what to do next.
                   </p>
-                  <a
-                    href="https://jobs-of-now.lovable.app"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Open Jobs Of Now <ArrowUpRight size={13} />
+                  <a href="https://jobsofnow.space/" target="_blank" rel="noopener noreferrer">
+                    jobsofnow.space <ArrowUpRight size={13} />
                   </a>
                 </div>
               </article>
