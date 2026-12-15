@@ -18,6 +18,7 @@ import githubActivity from "../lib/github-activity.json";
 // all their copy and art; add a key back to this list to restore its card.
 const VISIBLE_PROJECTS: ReadonlySet<string> = new Set([
   "zero-fluency",
+  "spaeti-way",
   "jobs-of-now",
   "yapcloak",
   "soup-notes",
@@ -53,8 +54,18 @@ export const Route = createFileRoute("/")({
 function Index() {
   return (
     <div className="portfolio" id="home">
+      <a className="skip-work" href="#work">
+        Skip to content
+      </a>
       <header className="site-header">
         <a className="wordmark" href="#home" aria-label="Bren Mannion, back to top">
+          <svg className="wordmark-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+            <path
+              fill="currentColor"
+              d="M7 7h7a5 5 0 0 1 4 8 5.5 5.5 0 0 1-4 10H7zm4 4v3h3a1.5 1.5 0 0 0 0-3zm0 7v3h3.5a1.5 1.5 0 0 0 0-3z"
+            />
+            <circle cx="24" cy="23" r="2" />
+          </svg>
           Bren Mannion
         </a>
         <nav aria-label="Main navigation">
@@ -65,15 +76,21 @@ function Index() {
         </nav>
       </header>
       <main>
-        <section className="work-section" id="work" aria-labelledby="work-title">
+        <section className="work-section" id="work" aria-labelledby="work-title" tabIndex={-1}>
           <div className="work-heading">
-            <h1 id="work-title">Selected work</h1>
-            <p>
-              Full-stack software engineer based in Berlin, with a focus on frontend and design.
-              Irish (EU) citizen, available immediately for Berlin or remote roles across
-              full-stack, frontend, Forward Deployed Engineer, data and platforms, DevOps and
-              AI/automation work.
-            </p>
+            <div>
+              <p className="work-kicker">
+                <span aria-hidden="true" /> Software portfolio
+              </p>
+              <h1 id="work-title">Selected work</h1>
+              <p className="work-intro">
+                Full-stack software engineer based in Berlin, with a focus on frontend and design.
+                Irish (EU) citizen, available immediately for Berlin or remote roles across
+                full-stack, frontend, Forward Deployed Engineer, data and platforms, DevOps and
+                AI/automation work.
+              </p>
+            </div>
+            <WorkbenchStamp />
           </div>
           <div className="project-grid">
             {VISIBLE_PROJECTS.has("zero-fluency") && (
@@ -91,6 +108,52 @@ function Index() {
                   </p>
                   <a href="https://zerofluency.com" target="_blank" rel="noopener noreferrer">
                     Open Zero Fluency <ArrowUpRight size={13} />
+                  </a>
+                </div>
+              </article>
+            )}
+
+            {VISIBLE_PROJECTS.has("spaeti-way") && (
+              <article className="project-card">
+                <div className="project-art spaeti-art" aria-hidden="true">
+                  <svg viewBox="0 0 320 144" focusable="false">
+                    <g className="spaeti-streets" fill="none" stroke="currentColor" strokeWidth="2">
+                      <path d="m-10 19 88 30 24 94M45-8l31 151M-14 115l118-29 18-92M100 155l27-54 197-45M190-7l18 34 100 29M216 155l30-62 85 34M284-12l-54 154M-14 72l77-7" />
+                    </g>
+                    <g
+                      className="spaeti-compass"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinejoin="round"
+                    >
+                      <circle cx="150" cy="72" r="48" className="spaeti-disc" />
+                      <circle cx="150" cy="72" r="38" fill="none" strokeDasharray="2 5" />
+                      <path d="M150 28v7m0 74v7m-44-44h7m74 0h7" />
+                      <path className="spaeti-needle" d="m167 45-7 37-27 17 8-37z" />
+                      <path fill="none" d="m141 62 19 20" />
+                    </g>
+                    <g className="spaeti-sign" transform="translate(223 31) rotate(9)">
+                      <path d="M22 22 19 40l-6-18" />
+                      <rect width="65" height="25" rx="2" />
+                      <text x="32.5" y="16.5" textAnchor="middle">
+                        SPÄTI
+                      </text>
+                    </g>
+                  </svg>
+                </div>
+                <div className="project-info">
+                  <p className="project-label">Berlin · Compass</p>
+                  <h2>Späti Way</h2>
+                  <p>
+                    A pocket compass for Berlin's late-night corner shops. Follow the arrow to the
+                    nearest Späti, or pick a neighbourhood without using GPS.
+                  </p>
+                  <a
+                    href="https://spaeti-way.bman3210.workers.dev"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Open Späti Way <ArrowUpRight size={13} aria-hidden="true" />
                   </a>
                 </div>
               </article>
@@ -583,6 +646,37 @@ function Index() {
           Back to top <ArrowUpRight size={15} />
         </a>
       </footer>
+    </div>
+  );
+}
+
+function WorkbenchStamp() {
+  return (
+    <div className="work-stamp" aria-hidden="true">
+      <span className="stamp-caption">DUBLIN / BERLIN</span>
+      <svg viewBox="0 0 145 86" focusable="false">
+        <g
+          className="stamp-spark"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+        >
+          <path d="M27 9v13m-7-7h14M118 16v14m-7-7h14M108 66v10m-5-5h10" />
+        </g>
+        <path
+          className="stamp-fish"
+          d="M20 41c16-18 39-23 61-12l9-9 3 16 6 4 22-12-4 22 4 19-24-14C71 74 38 69 20 48l-8-3z"
+        />
+        <path
+          className="stamp-wire"
+          d="M49 51h10l8-8h15m-14 9h11l8-5h12M55 38l4 4-4 5m-28-4 6 2-7 3"
+        />
+        <circle cx="40" cy="39" r="2.5" fill="currentColor" />
+        <circle cx="82" cy="43" r="2" fill="currentColor" />
+        <circle cx="99" cy="47" r="2" fill="currentColor" />
+      </svg>
+      <span className="stamp-caption">IONISINGTUNA</span>
     </div>
   );
 }

@@ -765,3 +765,280 @@ html {
     border-inline-end: 1px solid var(--border);
   }
 }
+
+/* Work-first portfolio, with the ink and registration marks of a printed project index. */
+.portfolio {
+  --work-ink: oklch(0.23 0.026 272);
+  --work-blue: oklch(0.43 0.174 265);
+  --work-wash: oklch(0.94 0.037 267);
+  --work-punch: oklch(0.83 0.145 76);
+  --work-marker: oklch(0.95 0.085 88);
+  --portfolio-rule: oklch(0.39 0.046 268);
+  --link-color: var(--work-blue);
+  color: var(--work-ink);
+}
+
+.skip-work {
+  position: fixed;
+  z-index: 1;
+  inset: 0.75rem auto auto 0.75rem;
+  transform: translateY(calc(-100% - 1rem));
+  padding: 0.65rem 0.85rem;
+  border: 1px solid var(--work-ink);
+  background: var(--work-marker);
+  font-weight: 700;
+}
+
+.skip-work:focus {
+  transform: none;
+}
+
+.site-header {
+  border-bottom: 2px solid var(--work-ink);
+}
+
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 750;
+  letter-spacing: -0.045em;
+}
+
+.wordmark-mark {
+  display: block;
+  width: 1.9rem;
+  height: 1.9rem;
+  background: var(--work-ink);
+  color: var(--project-surface);
+}
+
+.wordmark-mark circle {
+  fill: var(--work-punch);
+}
+
+.site-header nav a {
+  padding-block: 0.25rem;
+  color: var(--work-ink);
+  font-weight: 600;
+}
+
+.work-section {
+  padding-block: clamp(1.15rem, 3vw, 2.2rem) 3.125rem;
+}
+
+.work-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(0.5rem, 4vw, 3rem);
+  margin-bottom: clamp(1.15rem, 2.8vw, 1.9rem);
+}
+
+.work-heading .work-kicker {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0 0 0.3rem;
+  color: var(--work-blue);
+  font:
+    700 0.69rem/1.4 ui-monospace,
+    monospace;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+
+.work-kicker span {
+  width: 0.55rem;
+  height: 0.55rem;
+  border: 1px solid var(--work-ink);
+  background: var(--work-punch);
+  transform: rotate(-9deg);
+}
+
+.work-heading h1 {
+  font-size: clamp(2.2rem, 5.4vw, 3.6rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.067em;
+}
+
+.work-heading .work-intro {
+  max-width: 63ch;
+  margin-top: 0.65rem;
+}
+
+.work-stamp {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  width: clamp(7rem, 15vw, 9.4rem);
+  padding: 0.48rem;
+  border: 1px dashed var(--work-blue);
+  background: var(--work-wash);
+  color: var(--work-blue);
+  box-shadow: 3px 3px 0 var(--work-blue);
+  transform: rotate(5deg);
+}
+
+.work-stamp svg {
+  display: block;
+  width: 100%;
+  max-height: 4.4rem;
+}
+
+.stamp-caption {
+  font:
+    800 clamp(0.52rem, 1vw, 0.61rem) / 1.25 ui-monospace,
+    monospace;
+  letter-spacing: 0.11em;
+}
+
+.stamp-fish {
+  fill: var(--project-surface);
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linejoin: round;
+}
+
+.stamp-wire {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.project-card {
+  min-width: 0;
+  box-shadow: 3px 3px 0 var(--portfolio-rule);
+}
+
+.project-card:focus-within {
+  box-shadow: 4px 4px 0 var(--work-blue);
+}
+
+.project-card-featured {
+  position: relative;
+  border: 2px solid var(--work-ink);
+  box-shadow: 5px 5px 0 var(--work-ink);
+}
+
+.project-card-featured .project-info {
+  background: var(--work-marker);
+}
+
+.project-info h2 {
+  font-weight: 760;
+  letter-spacing: -0.04em;
+}
+
+.project-card-featured .project-info h2 {
+  font-size: clamp(1.6rem, 3vw, 2.25rem);
+}
+
+.project-info .project-label {
+  color: var(--work-blue);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.045em;
+}
+
+.project-card-featured .project-info a {
+  min-height: 2.4rem;
+  padding: 0.4rem 0.7rem;
+  border: 1px solid var(--work-ink);
+  background: var(--work-ink);
+  color: var(--project-surface);
+  text-decoration: none;
+}
+
+.project-card-featured .project-info a:hover {
+  border-color: var(--work-blue);
+  background: var(--work-blue);
+}
+
+.spaeti-art {
+  background: var(--work-wash);
+  color: var(--work-blue);
+}
+
+.spaeti-art svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.spaeti-streets {
+  opacity: 0.29;
+}
+
+.spaeti-disc {
+  fill: var(--project-surface);
+}
+
+.spaeti-needle {
+  fill: var(--work-punch);
+}
+
+.spaeti-sign path,
+.spaeti-sign rect {
+  fill: var(--work-blue);
+}
+
+.spaeti-sign text {
+  fill: var(--project-surface);
+  font:
+    800 11px ui-monospace,
+    monospace;
+  letter-spacing: 2px;
+}
+
+.github-panel {
+  box-shadow: 3px 3px 0 var(--portfolio-rule);
+}
+
+.github-section,
+.xp-section,
+.skills-section,
+.about-section,
+.contact-section {
+  border-color: var(--portfolio-rule);
+}
+
+.contact-section .contact-links a {
+  overflow-wrap: anywhere;
+}
+
+.contact-links a svg {
+  flex: none;
+}
+
+@media (max-width: 519px) {
+  .work-heading {
+    position: relative;
+    display: block;
+  }
+
+  .work-heading h1,
+  .work-heading .work-kicker {
+    padding-inline-end: 4.55rem;
+  }
+
+  .work-stamp {
+    position: absolute;
+    inset: 0 0.35rem auto auto;
+    width: 3.9rem;
+    padding: 0.2rem 0.15rem;
+  }
+
+  .work-stamp svg {
+    max-height: 2.15rem;
+  }
+
+  .stamp-caption {
+    font-size: 0.37rem;
+    letter-spacing: 0;
+  }
+}
