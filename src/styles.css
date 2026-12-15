@@ -564,6 +564,36 @@ html {
   background: var(--primary);
 }
 
+.soup-art {
+  display: grid;
+  place-items: center;
+  background: var(--art-background);
+  color: var(--art-foreground);
+}
+
+.soup-art-face {
+  display: grid;
+  gap: 8px;
+  width: min(62%, 220px);
+  padding: 14px 18px 16px;
+  border: 1px solid var(--portfolio-rule);
+  font-family: ui-monospace, monospace;
+}
+
+.soup-art-face span {
+  font-size: 10px;
+  letter-spacing: 0.18em;
+}
+
+.soup-art-face i {
+  height: 4px;
+  background: var(--primary);
+}
+
+.soup-art-face .soup-art-short {
+  width: 55%;
+}
+
 .github-section {
   padding-block: 28px;
   border-top: 1px solid var(--border);

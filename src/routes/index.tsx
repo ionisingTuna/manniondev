@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import {
   ArrowUpRight,
+  AtSign,
   BookOpen,
   Code2,
   Github,
@@ -15,7 +16,13 @@ import githubActivity from "../lib/github-activity.json";
 
 // Projects shown on the page, by key. Hidden projects stay in the repo with
 // all their copy and art; add a key back to this list to restore its card.
-const VISIBLE_PROJECTS: ReadonlySet<string> = new Set(["zero-fluency", "jobs-of-now"]);
+const VISIBLE_PROJECTS: ReadonlySet<string> = new Set([
+  "zero-fluency",
+  "jobs-of-now",
+  "yapcloak",
+  "soup-notes",
+  "my-ledger",
+]);
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -62,6 +69,9 @@ function Index() {
             <h1 id="work-title">Selected work</h1>
             <p>
               Full-stack software engineer based in Berlin, with a focus on frontend and design.
+              Irish (EU) citizen, available immediately for Berlin or remote roles across
+              full-stack, frontend, Forward Deployed Engineer, data and platforms, DevOps and
+              AI/automation work.
             </p>
           </div>
           <div className="project-grid">
@@ -74,6 +84,7 @@ function Index() {
                   <p className="project-label">Featured project · Founder & engineer</p>
                   <h2>Zero Fluency</h2>
                   <p>
+                    The language-learning app I founded and run solo: product, growth and retention.
                     Learn German, French, Spanish or Irish with frequency-ranked vocabulary, spaced
                     repetition and pronunciation audio. Built with React, TypeScript and Supabase.
                   </p>
@@ -159,7 +170,9 @@ function Index() {
                   <p className="project-label">Job search</p>
                   <h2>Jobs Of Now</h2>
                   <p>
-                    Find roles, save the ones worth a closer look and keep track of what to do next.
+                    One search page over 24 free public job sources, with sector and source
+                    filtering, match scoring and a local-first application tracker. Your progress
+                    stays on your device.
                   </p>
                   <a href="https://jobsofnow.space/" target="_blank" rel="noopener noreferrer">
                     jobsofnow.space <ArrowUpRight size={13} />
@@ -175,10 +188,38 @@ function Index() {
                 </div>
                 <div className="project-info">
                   <p className="project-label">Anonymous Q&A</p>
-                  <h2>Yap Cloak</h2>
+                  <h2>YapCloak</h2>
                   <p>Create a room for anonymous questions, with real-time votes and reactions.</p>
                   <a href="https://yapcloak.xyz" target="_blank" rel="noopener noreferrer">
-                    Open Yap Cloak <ArrowUpRight size={13} />
+                    yapcloak.xyz <ArrowUpRight size={13} />
+                  </a>
+                </div>
+              </article>
+            )}
+
+            {VISIBLE_PROJECTS.has("soup-notes") && (
+              <article className="project-card">
+                <div className="project-art soup-art" aria-hidden="true">
+                  <div className="soup-art-face">
+                    <span>ONE NOTE</span>
+                    <i />
+                    <i />
+                    <i className="soup-art-short" />
+                  </div>
+                </div>
+                <div className="project-info">
+                  <p className="project-label">Local-first notes</p>
+                  <h2>Soup Notes</h2>
+                  <p>
+                    One note, one line per fact or to-do. Typo-tolerant search, tags, encrypted
+                    export and device-to-device sync, with no sign-in and no server database.
+                  </p>
+                  <a
+                    href="https://github.com/ionisingTuna/Soup-Notes"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    View on GitHub <ArrowUpRight size={13} />
                   </a>
                 </div>
               </article>
@@ -302,10 +343,9 @@ function Index() {
                   <span className="xp-co">ZeroFluency.com · Berlin</span>
                 </h3>
                 <p>
-                  Designed, built and launched a live language-learning app with React (TanStack
-                  Start), TypeScript and Supabase. Own the roadmap, authentication, testing, hosting
-                  and releases, with automated CI on GitHub Actions and production error monitoring
-                  with Sentry.
+                  Founded and run a live language-learning app solo, owning product, growth and
+                  retention. Built with React (TanStack Start), TypeScript and Supabase, shipped
+                  with automated CI and production monitoring.
                 </p>
               </div>
             </article>
@@ -347,16 +387,17 @@ function Index() {
               </div>
             </article>
             <article className="xp-item">
-              <span className="xp-dates">JUN 2022 - JAN 2024</span>
+              <span className="xp-dates">JUN 2022 - JAN 2024 · INTERN MAR - AUG 2021</span>
               <div className="xp-body">
                 <h3>
                   Software Engineer <span className="xp-co">Klas Telecom · Dublin</span>
                 </h3>
                 <p>
-                  Led the React redesign of the Blackrock network-provisioning interface, rebuilding
-                  the main dashboard and dozens of configuration screens. Automated pre-release
-                  checks with Ansible, Python and CI, built internal REST APIs, and managed interns
-                  through Git-based review.
+                  Blackrock team. Led the React redesign of the Blackrock network-provisioning
+                  interface, rebuilding the main dashboard and dozens of configuration screens with
+                  async flows. Automated pre-release checks with Ansible, Python and CI, built
+                  internal REST APIs on Linux and Docker, and managed interns through Git-based
+                  review.
                 </p>
               </div>
             </article>
@@ -401,7 +442,8 @@ function Index() {
                 <li>Python, Node.js</li>
                 <li>Supabase, REST APIs (OpenAPI 3)</li>
                 <li>Data migration, workflow automation</li>
-                <li>LLM APIs, MCP servers</li>
+                <li>LLM APIs, MCP servers, AI agents</li>
+                <li>Technical SEO, product growth and retention</li>
               </ul>
             </div>
             <div className="skill-group">
@@ -412,7 +454,8 @@ function Index() {
                 <li>Linux, Docker, Ansible</li>
                 <li>Git, CI/CD, GitHub Actions</li>
                 <li>DigitalOcean, edge networking</li>
-                <li>Bash, server hardening</li>
+                <li>Bash, server hardening, VPS hosting</li>
+                <li>Arch Linux daily driver, AI coding tools</li>
               </ul>
             </div>
           </div>
@@ -423,20 +466,28 @@ function Index() {
             <h2 id="about-title">About</h2>
             <div>
               <p>
-                I'm Bren Mannion, an Irish software engineer living in Berlin. I've spent three-plus
-                years building enterprise web apps, workflow automation and internal infrastructure:
-                leading the React redesign of a production network-provisioning interface at Klas
-                Telecom, then launching Zero Fluency, my own language-learning product.
+                I'm Bren Mannion, an Irish (EU) software engineer living in Berlin. I've spent
+                three-plus years building enterprise web apps, workflow automation and internal
+                infrastructure: leading the React redesign of a production network-provisioning
+                interface at Klas Telecom, then launching Zero Fluency, my own language-learning
+                product. Before that I took two stealth startups through accelerator programmes, and
+                I still build small tools for myself, like Jobs Of Now and Soup Notes.
               </p>
               <p className="muted-copy">
                 Frontend and design are where I have the most fun, but I'm comfortable across the
-                stack. Studied computer science at Dublin City University.
+                stack. I studied at Dublin City University for three and a half years before leaving
+                for a full-time engineering role, and I hold a Certificate of Acting from the Dublin
+                Gaiety Theatre and a barista certification from Dublin Barista School. Outside work
+                I produce music as IonisingTuna, do acting and improv, and have been a scout leader
+                and a scare actor. I got into automation early: after school I started in bank data
+                entry and ended up in the legal team because of the scripts I wrote, and in college
+                I built a Chrome extension that showed the political leaning of news sources.
               </p>
               <span className="about-tag">
                 <Code2 size={16} /> Software development
               </span>
               <span className="about-tag">
-                <Languages size={16} /> English and German
+                <Languages size={16} /> English native, German B2, A1 in five more languages
               </span>
               <a
                 className="codewars-badge"
@@ -461,11 +512,16 @@ function Index() {
             <div>
               <h2 id="contact-title">Contact</h2>
               <p className="contact-copy">
-                I'm open to frontend and full-stack roles, in Berlin or remote. You can reach me on
-                LinkedIn.
+                I'm available immediately and open to full-stack, frontend, Forward Deployed
+                Engineer, data and platforms, DevOps and AI/automation roles, in Berlin or remote.
+                Email is best.
               </p>
             </div>
             <div className="contact-links">
+              <a href="mailto:brendan@mannion.dev">
+                <AtSign size={17} strokeWidth={1.6} /> brendan@mannion.dev
+                <ArrowUpRight className="arrow" size={15} />
+              </a>
               <a href="https://github.com/ionisingtuna" target="_blank" rel="noopener noreferrer">
                 <Github size={17} strokeWidth={1.6} /> github.com/ionisingtuna
                 <ArrowUpRight className="arrow" size={15} />
