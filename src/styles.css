@@ -594,6 +594,46 @@ html {
   width: 55%;
 }
 
+.wing-art {
+  display: grid;
+  place-items: center;
+  background: var(--art-background);
+  color: var(--art-foreground);
+}
+
+.wing-art-face {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 10px;
+  width: min(72%, 260px);
+  padding: 16px 18px;
+  border: 1px solid var(--portfolio-rule);
+  font-family: ui-monospace, monospace;
+}
+
+.wing-art-face span {
+  font-size: 10px;
+  letter-spacing: 0.18em;
+}
+
+.wing-art-bar {
+  position: relative;
+  height: 4px;
+  background: var(--portfolio-rule);
+}
+
+.wing-art-bar i {
+  position: absolute;
+  top: 50%;
+  left: 38%;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--primary);
+  transform: translate(-50%, -50%);
+}
+
 .github-section {
   padding-block: 28px;
   border-top: 1px solid var(--border);

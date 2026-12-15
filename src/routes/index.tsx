@@ -21,6 +21,7 @@ const VISIBLE_PROJECTS: ReadonlySet<string> = new Set([
   "jobs-of-now",
   "yapcloak",
   "soup-notes",
+  "wing-bar",
   "my-ledger",
 ]);
 
@@ -216,6 +217,36 @@ function Index() {
                   </p>
                   <a
                     href="https://github.com/ionisingTuna/Soup-Notes"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    View on GitHub <ArrowUpRight size={13} />
+                  </a>
+                </div>
+              </article>
+            )}
+
+            {VISIBLE_PROJECTS.has("wing-bar") && (
+              <article className="project-card">
+                <div className="project-art wing-art" aria-hidden="true">
+                  <div className="wing-art-face">
+                    <span>LEFT</span>
+                    <div className="wing-art-bar">
+                      <i />
+                    </div>
+                    <span>RIGHT</span>
+                  </div>
+                </div>
+                <div className="project-info">
+                  <p className="project-label">Chrome extension</p>
+                  <h2>Wing Bar</h2>
+                  <p>
+                    Shows a rough left to right reading of the political positions expressed in a
+                    page's main text, scored locally in your browser. No uploads, no tracking, no
+                    account.
+                  </p>
+                  <a
+                    href="https://github.com/ionisingTuna/Wing-Bar"
                     target="_blank"
                     rel="noopener noreferrer"
                   >
