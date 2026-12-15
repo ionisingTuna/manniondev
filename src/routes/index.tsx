@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useState } from "react";
 import {
   ArrowUpRight,
   AtSign,
@@ -10,6 +11,7 @@ import {
   Linkedin,
   Palette,
   Server,
+  Shuffle,
   Wrench,
 } from "lucide-react";
 import githubActivity from "../lib/github-activity.json";
@@ -25,6 +27,30 @@ const VISIBLE_PROJECTS: ReadonlySet<string> = new Set([
   "wing-bar",
   "my-ledger",
 ]);
+
+const PROJECT_FILTERS = ["All", "Learn & share", "Tools", "Berlin"] as const;
+type ProjectFilter = (typeof PROJECT_FILTERS)[number];
+
+const PROJECT_INDEX = [
+  { key: "zero-fluency", name: "Zero Fluency", filter: "Learn & share" },
+  { key: "spaeti-way", name: "Späti Way", filter: "Berlin" },
+  { key: "my-ledger", name: "My Ledger", filter: "Tools" },
+  { key: "jobs-of-now", name: "Jobs Of Now", filter: "Tools" },
+  { key: "yapcloak", name: "YapCloak", filter: "Learn & share" },
+  { key: "soup-notes", name: "Soup Notes", filter: "Tools" },
+  { key: "wing-bar", name: "Wing Bar", filter: "Tools" },
+  { key: "number-buddy", name: "Number Buddy", filter: "Tools" },
+  { key: "knowyou", name: "KnowYou", filter: "Learn & share" },
+  { key: "wanderwort", name: "Wanderwort", filter: "Berlin" },
+  { key: "binary-blitz", name: "Binary Blitz", filter: "Learn & share" },
+  { key: "mind-of-now", name: "Mind Of Now", filter: "Tools" },
+  { key: "tuna-pomo", name: "Tuna Pomo", filter: "Tools" },
+] as const satisfies ReadonlyArray<{
+  key: string;
+  name: string;
+  filter: Exclude<ProjectFilter, "All">;
+}>;
+type ProjectSummary = (typeof PROJECT_INDEX)[number];
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -52,6 +78,26 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
+  const [filter, setFilter] = useState<ProjectFilter>("All");
+  const [pick, setPick] = useState<ProjectSummary | null>(null);
+  const projects = PROJECT_INDEX.filter(
+    (project) =>
+      VISIBLE_PROJECTS.has(project.key) && (filter === "All" || project.filter === filter),
+  );
+  const shown = new Set<string>(projects.map((project) => project.key));
+
+  function changeFilter(next: ProjectFilter) {
+    if (next === filter) return;
+    setFilter(next);
+    setPick(null);
+  }
+
+  function pickProject() {
+    const options = projects.filter((project) => project.key !== pick?.key);
+    const next = options[Math.floor(Math.random() * options.length)];
+    if (next) setPick(next);
+  }
+
   return (
     <div className="portfolio" id="home">
       <a className="skip-work" href="#work">
@@ -92,9 +138,49 @@ function Index() {
             </div>
             <WorkbenchStamp />
           </div>
+          <div className="project-explorer">
+            <div className="project-filters" role="group" aria-label="Filter projects by interest">
+              {PROJECT_FILTERS.map((item) => (
+                <button
+                  key={item}
+                  type="button"
+                  aria-pressed={item === filter}
+                  onClick={() => changeFilter(item)}
+                >
+                  {item}
+                </button>
+              ))}
+            </div>
+            <div className="explorer-actions">
+              {projects.length > 1 && (
+                <button className="project-shuffle" type="button" onClick={pickProject}>
+                  <Shuffle size={16} aria-hidden="true" />
+                  {pick ? "Pick another" : "Surprise me"}
+                </button>
+              )}
+              <p className="project-count" role="status" aria-atomic="true">
+                {projects.length} {projects.length === 1 ? "project" : "projects"}
+              </p>
+              {pick && (
+                <p className="project-pick">
+                  <span aria-hidden="true">↳</span> Your pick:{" "}
+                  <a href={`#project-${pick.key}`}>
+                    {pick.name} <ArrowUpRight size={13} aria-hidden="true" />
+                  </a>
+                </p>
+              )}
+              <span className="sr-only" role="status" aria-atomic="true">
+                {pick ? `Project picked: ${pick.name}. Follow the link to see its card.` : ""}
+              </span>
+            </div>
+          </div>
           <div className="project-grid">
-            {VISIBLE_PROJECTS.has("zero-fluency") && (
-              <article className="project-card project-card-featured">
+            {shown.has("zero-fluency") && (
+              <article
+                id="project-zero-fluency"
+                tabIndex={-1}
+                className="project-card project-card-featured"
+              >
                 <div className="project-art" aria-hidden="true">
                   <img src="/card-zero-fluency.jpg" alt="" fetchPriority="high" />
                 </div>
@@ -113,8 +199,8 @@ function Index() {
               </article>
             )}
 
-            {VISIBLE_PROJECTS.has("spaeti-way") && (
-              <article className="project-card">
+            {shown.has("spaeti-way") && (
+              <article id="project-spaeti-way" tabIndex={-1} className="project-card">
                 <div className="project-art spaeti-art" aria-hidden="true">
                   <svg viewBox="0 0 320 144" focusable="false">
                     <g className="spaeti-streets" fill="none" stroke="currentColor" strokeWidth="2">
@@ -159,8 +245,8 @@ function Index() {
               </article>
             )}
 
-            {VISIBLE_PROJECTS.has("number-buddy") && (
-              <article className="project-card">
+            {shown.has("number-buddy") && (
+              <article id="project-number-buddy" tabIndex={-1} className="project-card">
                 <div className="project-art" aria-hidden="true">
                   <img src="/card-number-buddy.jpg" alt="" loading="lazy" />
                 </div>
@@ -182,8 +268,8 @@ function Index() {
               </article>
             )}
 
-            {VISIBLE_PROJECTS.has("knowyou") && (
-              <article className="project-card">
+            {shown.has("knowyou") && (
+              <article id="project-knowyou" tabIndex={-1} className="project-card">
                 <div className="project-art" aria-hidden="true">
                   <img src="/card-knowyou.jpg" alt="" loading="lazy" />
                 </div>
@@ -205,8 +291,8 @@ function Index() {
               </article>
             )}
 
-            {VISIBLE_PROJECTS.has("my-ledger") && (
-              <article className="project-card">
+            {shown.has("my-ledger") && (
+              <article id="project-my-ledger" tabIndex={-1} className="project-card">
                 <div className="project-art" aria-hidden="true">
                   <img src="/card-my-ledger.jpg" alt="" loading="lazy" />
                 </div>
@@ -225,8 +311,8 @@ function Index() {
               </article>
             )}
 
-            {VISIBLE_PROJECTS.has("jobs-of-now") && (
-              <article className="project-card">
+            {shown.has("jobs-of-now") && (
+              <article id="project-jobs-of-now" tabIndex={-1} className="project-card">
                 <div className="project-art" aria-hidden="true">
                   <img src="/card-jobs-of-now.jpg" alt="" loading="lazy" />
                 </div>
@@ -245,8 +331,8 @@ function Index() {
               </article>
             )}
 
-            {VISIBLE_PROJECTS.has("yapcloak") && (
-              <article className="project-card">
+            {shown.has("yapcloak") && (
+              <article id="project-yapcloak" tabIndex={-1} className="project-card">
                 <div className="project-art" aria-hidden="true">
                   <img src="/card-yapcloak.jpg" alt="" loading="lazy" />
                 </div>
@@ -261,8 +347,8 @@ function Index() {
               </article>
             )}
 
-            {VISIBLE_PROJECTS.has("soup-notes") && (
-              <article className="project-card">
+            {shown.has("soup-notes") && (
+              <article id="project-soup-notes" tabIndex={-1} className="project-card">
                 <div className="project-art soup-art" aria-hidden="true">
                   <div className="soup-art-face">
                     <span>ONE NOTE</span>
@@ -289,8 +375,8 @@ function Index() {
               </article>
             )}
 
-            {VISIBLE_PROJECTS.has("wing-bar") && (
-              <article className="project-card">
+            {shown.has("wing-bar") && (
+              <article id="project-wing-bar" tabIndex={-1} className="project-card">
                 <div className="project-art wing-art" aria-hidden="true">
                   <div className="wing-art-face">
                     <span>LEFT</span>
@@ -319,8 +405,8 @@ function Index() {
               </article>
             )}
 
-            {VISIBLE_PROJECTS.has("wanderwort") && (
-              <article className="project-card">
+            {shown.has("wanderwort") && (
+              <article id="project-wanderwort" tabIndex={-1} className="project-card">
                 <div className="project-art" aria-hidden="true">
                   <img src="/card-wanderwort.jpg" alt="" loading="lazy" />
                 </div>
@@ -342,8 +428,8 @@ function Index() {
               </article>
             )}
 
-            {VISIBLE_PROJECTS.has("binary-blitz") && (
-              <article className="project-card">
+            {shown.has("binary-blitz") && (
+              <article id="project-binary-blitz" tabIndex={-1} className="project-card">
                 <div className="project-art" aria-hidden="true">
                   <img src="/card-binary-blitz.jpg" alt="" loading="lazy" />
                 </div>
@@ -365,8 +451,8 @@ function Index() {
               </article>
             )}
 
-            {VISIBLE_PROJECTS.has("mind-of-now") && (
-              <article className="project-card">
+            {shown.has("mind-of-now") && (
+              <article id="project-mind-of-now" tabIndex={-1} className="project-card">
                 <div className="project-art" aria-hidden="true">
                   <img src="/card-mind-of-now.jpg" alt="" loading="lazy" />
                 </div>
@@ -387,8 +473,8 @@ function Index() {
                 </div>
               </article>
             )}
-            {VISIBLE_PROJECTS.has("tuna-pomo") && (
-              <article className="project-card">
+            {shown.has("tuna-pomo") && (
+              <article id="project-tuna-pomo" tabIndex={-1} className="project-card">
                 <div className="project-art pomo-art" aria-hidden="true">
                   <div className="pomo-art-face">
                     <span>FOCUS</span>
