@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   ArrowUpRight,
   AtSign,
@@ -106,6 +106,7 @@ function Index() {
       <a className="skip-work" href="#intro">
         Skip to content
       </a>
+      <ScrollFish />
       <header className="site-header">
         <a className="wordmark" href="#home" aria-label="Bren Mannion, back to top">
           <svg className="wordmark-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
@@ -769,6 +770,66 @@ function Index() {
           Back to top <ArrowUpRight size={15} />
         </a>
       </footer>
+    </div>
+  );
+}
+
+function ScrollFish() {
+  const fishRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const node = fishRef.current;
+    if (!node) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    let frame = 0;
+    let lastY = window.scrollY;
+
+    function place() {
+      frame = 0;
+      const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const progress = Math.min(1, Math.max(0, window.scrollY / max));
+      node!.style.setProperty("--fish-p", progress.toFixed(4));
+      const delta = window.scrollY - lastY;
+      if (delta !== 0) {
+        node!.dataset["dir"] = delta > 0 ? "down" : "up";
+      }
+      lastY = window.scrollY;
+    }
+
+    function queue() {
+      if (frame) return;
+      frame = window.requestAnimationFrame(place);
+    }
+
+    place();
+    window.addEventListener("scroll", queue, { passive: true });
+    window.addEventListener("resize", queue);
+    return () => {
+      window.removeEventListener("scroll", queue);
+      window.removeEventListener("resize", queue);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
+  }, []);
+
+  return (
+    <div className="scroll-fish" ref={fishRef} data-dir="down" aria-hidden="true">
+      <svg viewBox="0 0 132 48" focusable="false">
+        <g className="scroll-fish-bob">
+          <g className="scroll-fish-tilt">
+            <path
+              className="scroll-fish-body"
+              d="M14 24c16-12 40-16 62-8l12-8-2 10 12-4-6 10 6 10-12-4 2 10-12-8c-22 8-46 4-62-8z"
+            />
+            <path className="scroll-fish-stripes" d="M40 15l6 6-6 7m14-11 6 6-6 7m14-9 5 5-5 6" />
+            <circle className="scroll-fish-eye" cx="26" cy="20" r="2.4" />
+            <g className="scroll-fish-bubbles">
+              <circle cx="6" cy="10" r="2.6" />
+              <circle cx="4" cy="26" r="1.8" />
+            </g>
+          </g>
+        </g>
+      </svg>
     </div>
   );
 }
