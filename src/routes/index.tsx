@@ -1022,7 +1022,7 @@ function GitHubActivity() {
             {[...levels].map((level, i) => {
               const date = new Date(start.getTime());
               date.setUTCDate(date.getUTCDate() + i);
-              const count = counts[i];
+              const count = counts[i] ?? 0;
               return (
                 <rect
                   key={i}
