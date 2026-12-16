@@ -7,6 +7,7 @@ import {
   Code2,
   Github,
   Globe,
+  GraduationCap,
   Languages,
   Linkedin,
   Palette,
@@ -758,6 +759,15 @@ function Index() {
               <a href="https://medium.com/@ionisingtuna" target="_blank" rel="noopener noreferrer">
                 <BookOpen size={17} strokeWidth={1.6} /> medium.com/@ionisingtuna
                 <ArrowUpRight className="arrow" size={15} />
+              </a>
+              <a
+                href="https://www.skills.google/public_profiles/5839a2af-ba2c-4b4f-9486-c2497a188dae"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <GraduationCap size={17} strokeWidth={1.6} aria-hidden="true" /> Google Skills
+                profile
+                <ArrowUpRight className="arrow" size={15} aria-hidden="true" />
               </a>
               <a href="https://zerofluency.com" target="_blank" rel="noopener noreferrer">
                 <Globe size={17} strokeWidth={1.6} /> zerofluency.com
