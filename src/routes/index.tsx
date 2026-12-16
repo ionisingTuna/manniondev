@@ -102,7 +102,7 @@ function Index() {
 
   return (
     <div className="portfolio" id="home">
-      <a className="skip-work" href="#work">
+      <a className="skip-work" href="#intro">
         Skip to content
       </a>
       <header className="site-header">
@@ -124,22 +124,32 @@ function Index() {
         </nav>
       </header>
       <main>
-        <section className="work-section" id="work" aria-labelledby="work-title" tabIndex={-1}>
-          <div className="work-heading">
-            <div>
-              <p className="work-kicker">
-                <span aria-hidden="true" /> Software portfolio
-              </p>
-              <h1 id="work-title">Selected work</h1>
-              <p className="work-intro">
-                Full-stack software engineer based in Berlin, with a focus on frontend and design.
-                Irish (EU) citizen, available immediately for Berlin or remote roles across
-                full-stack, frontend, Forward Deployed Engineer, data and platforms, DevOps and
-                AI/automation work.
-              </p>
+        <section className="intro-section" id="intro" aria-labelledby="intro-title" tabIndex={-1}>
+          <div className="intro-copy">
+            <p className="work-kicker">
+              <span aria-hidden="true" /> Software portfolio
+            </p>
+            <h1 id="intro-title">Hi, I'm Bren Mannion.</h1>
+            <p className="intro-role">Full-stack software engineer based in Berlin.</p>
+            <p className="intro-description">
+              I build web apps with a focus on frontend and design. I founded Zero Fluency, a
+              language-learning app, and build smaller tools for things I do every day.
+            </p>
+            <div className="intro-actions">
+              <a className="intro-primary" href="#work">
+                See my work <span aria-hidden="true">↓</span>
+              </a>
+              <a className="intro-secondary" href="#contact">
+                Get in touch
+              </a>
             </div>
-            <WorkbenchStamp />
           </div>
+          <WorkbenchStamp />
+        </section>
+        <section className="work-section" id="work" aria-labelledby="work-title" tabIndex={-1}>
+          <h2 id="work-title" className="work-title">
+            Selected work
+          </h2>
           <div className="project-explorer">
             <div className="project-filters" role="group" aria-label="Filter projects by interest">
               {PROJECT_FILTERS.map((item) => (
@@ -188,7 +198,7 @@ function Index() {
                 </div>
                 <div className="project-info">
                   <p className="project-label">Featured project · Founder & engineer</p>
-                  <h2>Zero Fluency</h2>
+                  <h3>Zero Fluency</h3>
                   <p>
                     The language-learning app I founded and run solo: product, growth and retention.
                     Learn German, French, Spanish or Irish with frequency-ranked vocabulary, spaced
@@ -231,7 +241,7 @@ function Index() {
                 </div>
                 <div className="project-info">
                   <p className="project-label">Berlin · Compass</p>
-                  <h2>Späti Way</h2>
+                  <h3>Späti Way</h3>
                   <p>
                     A pocket compass for Berlin's late-night corner shops. Follow the arrow to the
                     nearest Späti, or pick a neighbourhood without using GPS.
@@ -254,7 +264,7 @@ function Index() {
                 </div>
                 <div className="project-info">
                   <p className="project-label">Calculator</p>
-                  <h2>Number Buddy</h2>
+                  <h3>Number Buddy</h3>
                   <p>
                     A keyboard-friendly calculator built with React, TanStack Start and Tailwind
                     CSS.
@@ -277,7 +287,7 @@ function Index() {
                 </div>
                 <div className="project-info">
                   <p className="project-label">Quiz maker</p>
-                  <h2>KnowYou</h2>
+                  <h3>KnowYou</h3>
                   <p>
                     Make a quiz for friends and see how well they know you. Runs entirely in the
                     browser.
@@ -300,7 +310,7 @@ function Index() {
                 </div>
                 <div className="project-info">
                   <p className="project-label">Personal finance</p>
-                  <h2>My Ledger</h2>
+                  <h3>My Ledger</h3>
                   <p>Track income and expenses in euros, with entries saved in the browser.</p>
                   <a
                     href="https://tidy-tally-trail.lovable.app"
@@ -320,7 +330,7 @@ function Index() {
                 </div>
                 <div className="project-info">
                   <p className="project-label">Job search</p>
-                  <h2>Jobs Of Now</h2>
+                  <h3>Jobs Of Now</h3>
                   <p>
                     One search page over 24 free public job sources, with sector and source
                     filtering, match scoring and a local-first application tracker. Your progress
@@ -340,7 +350,7 @@ function Index() {
                 </div>
                 <div className="project-info">
                   <p className="project-label">Anonymous Q&A</p>
-                  <h2>YapCloak</h2>
+                  <h3>YapCloak</h3>
                   <p>Create a room for anonymous questions, with real-time votes and reactions.</p>
                   <a href="https://yapcloak.xyz" target="_blank" rel="noopener noreferrer">
                     yapcloak.xyz <ArrowUpRight size={13} />
@@ -361,7 +371,7 @@ function Index() {
                 </div>
                 <div className="project-info">
                   <p className="project-label">Local-first notes</p>
-                  <h2>Soup Notes</h2>
+                  <h3>Soup Notes</h3>
                   <p>
                     One note, one line per fact or to-do. Typo-tolerant search, tags, encrypted
                     export and device-to-device sync, with no sign-in and no server database.
@@ -390,7 +400,7 @@ function Index() {
                 </div>
                 <div className="project-info">
                   <p className="project-label">Chrome extension</p>
-                  <h2>Wing Bar</h2>
+                  <h3>Wing Bar</h3>
                   <p>
                     Shows a rough left to right reading of the political positions expressed in a
                     page's main text, scored locally in your browser. No uploads, no tracking, no
@@ -424,16 +434,12 @@ function Index() {
                 </div>
                 <div className="project-info">
                   <p className="project-label">Typing test</p>
-                  <h2>TypeNado</h2>
+                  <h3>TypeNado</h3>
                   <p>
                     A minimalist one-minute typing test. Type a stream of words and get your speed
                     in words per minute and your accuracy.
                   </p>
-                  <a
-                    href="https://typenado.lovable.app"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
+                  <a href="https://typenado.lovable.app" target="_blank" rel="noopener noreferrer">
                     Open TypeNado <ArrowUpRight size={13} aria-hidden="true" />
                   </a>
                 </div>
@@ -447,7 +453,7 @@ function Index() {
                 </div>
                 <div className="project-info">
                   <p className="project-label">Walking demo</p>
-                  <h2>Wanderwort</h2>
+                  <h3>Wanderwort</h3>
                   <p>
                     Explore sample walks in Berlin, with a short story and German words to learn
                     along the way.
@@ -470,7 +476,7 @@ function Index() {
                 </div>
                 <div className="project-info">
                   <p className="project-label">Quiz game</p>
-                  <h2>Binary Blitz</h2>
+                  <h3>Binary Blitz</h3>
                   <p>
                     Practise converting between binary and decimal in ten-question rounds, with
                     streaks and levels.
@@ -493,7 +499,7 @@ function Index() {
                 </div>
                 <div className="project-info">
                   <p className="project-label">Task manager</p>
-                  <h2>Mind Of Now</h2>
+                  <h3>Mind Of Now</h3>
                   <p>
                     Organise tasks with priorities, subtasks, recurring tasks and a view of your
                     activity.
@@ -525,7 +531,7 @@ function Index() {
                 </div>
                 <div className="project-info">
                   <p className="project-label">Chrome extension</p>
-                  <h2>Tuna Pomo</h2>
+                  <h3>Tuna Pomo</h3>
                   <p>
                     A Pomodoro timer with 25-minute focus sessions and 5-minute breaks. The timer
                     keeps running with the popup closed and sends a notification when time is up.
@@ -887,4 +893,3 @@ function GitHubActivity() {
     </section>
   );
 }
-
