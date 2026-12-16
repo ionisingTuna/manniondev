@@ -141,7 +141,7 @@ function ThemeToggle() {
   useEffect(() => {
     const system = window.matchMedia("(prefers-color-scheme: dark)");
     const sync = () => {
-      const choice = document.documentElement.dataset.theme;
+      const choice = document.documentElement.dataset["theme"];
       setDark(choice ? choice === "dark" : system.matches);
     };
     sync();
@@ -151,7 +151,7 @@ function ThemeToggle() {
 
   function toggleTheme() {
     const theme = dark ? "light" : "dark";
-    document.documentElement.dataset.theme = theme;
+    document.documentElement.dataset["theme"] = theme;
     setDark(!dark);
     try {
       localStorage.setItem("mannion-theme", theme);
