@@ -239,6 +239,32 @@ function Index() {
                 Get in touch
               </a>
             </div>
+            <a
+              className="lighthouse-badge"
+              href="https://pagespeed.web.dev/analysis/https-mannion-dev/1lssi05dnhw3xejoxhzbbg?form_factor=mobile"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Lighthouse 100/100 in four categories on mobile and desktop. View the Dec 17, 2026 audit (opens in a new tab)."
+            >
+              <svg
+                width="17"
+                height="17"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.6"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M7 21h10l-2-12H9L7 21ZM8 9h8l-4-5-4 5Zm2 5h4M3 5l2 1m-2 5 2-1m16-5-2 1m2 5-2-1" />
+              </svg>
+              <span>Lighthouse <strong>100/100</strong></span>
+              <span className="lighthouse-audit-date">
+                <time dateTime="2026-12-17">Dec 17, 2026</time>
+                <ArrowUpRight size={14} aria-hidden="true" />
+              </span>
+            </a>
           </div>
           <TunaTank />
         </section>

@@ -882,6 +882,52 @@ html {
   text-underline-offset: 0.22em;
 }
 
+.lighthouse-badge {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.15rem 0.35rem;
+  max-width: 100%;
+  min-height: 44px;
+  margin-top: 0.75rem;
+  padding: 0.25rem 0.5rem;
+  border: 1px solid var(--portfolio-rule);
+  border-radius: 0.25rem;
+  color: var(--work-blue);
+  font-size: 0.77rem;
+  font-weight: 650;
+}
+
+.lighthouse-badge strong {
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.lighthouse-audit-date {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding-inline-start: 0.35rem;
+  border-inline-start: 1px solid var(--portfolio-rule);
+  color: var(--muted-foreground);
+  font-size: 0.72rem;
+  font-weight: 500;
+}
+
+.lighthouse-badge svg {
+  flex: none;
+}
+
+.lighthouse-badge:hover,
+.lighthouse-badge:focus-visible {
+  background: var(--work-wash);
+}
+
+.lighthouse-badge:focus-visible {
+  outline: 2px solid var(--work-blue);
+  outline-offset: 2px;
+}
+
 .work-section {
   padding-block: clamp(1.15rem, 2.6vw, 2rem) 3.125rem;
 }
