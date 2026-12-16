@@ -723,7 +723,6 @@ function Index() {
               <p className="contact-copy">
                 I'm available immediately and open to full-stack, frontend, Forward Deployed
                 Engineer, data and platforms, DevOps and AI/automation roles, in Berlin or remote.
-                Email is best.
               </p>
             </div>
             <div className="contact-links">
