@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import {
   ArrowUpRight,
   AtSign,
@@ -18,6 +18,11 @@ import {
   Wrench,
 } from "lucide-react";
 import githubActivity from "../lib/github-activity.json";
+import {
+  publicCommitSearchLink,
+  readPublicCommits,
+  type PublicCommits,
+} from "../lib/public-github-commits";
 
 // Projects shown on the page, by key. Hidden projects stay in the repo with
 // all their copy and art; add a key back to this list to restore its card.
@@ -985,6 +990,77 @@ function GitHubActivity() {
     date.setUTCDate(date.getUTCDate() + week * 7);
     return { week, label: monthName.format(date) };
   });
+  const [pinned, setPinned] = useState<number | null>(null);
+  const [preview, setPreview] = useState<number | null>(null);
+  const [focusIndex, setFocusIndex] = useState(levels.length - 1);
+  const [result, setResult] = useState<{
+    day: string;
+    value: PublicCommits | null;
+  } | null>(null);
+  const scroll = useRef<HTMLDivElement>(null);
+  const cells = useRef<Array<HTMLButtonElement | null>>([]);
+  const cached = useRef(new Map<string, { value: PublicCommits; at: number }>());
+  const selected = preview ?? pinned;
+  const contributionCount = selected === null ? 0 : (counts[selected] ?? 0);
+  const selectedDate = selected === null ? null : dateAt(selected);
+  const day = selectedDate?.toISOString().slice(0, 10);
+  const currentResult = result?.day === day ? result?.value : undefined;
+
+  function dateAt(index: number) {
+    const date = new Date(from);
+    date.setUTCDate(date.getUTCDate() + index);
+    return date;
+  }
+
+  useEffect(() => {
+    if (scroll.current) scroll.current.scrollLeft = scroll.current.scrollWidth;
+  }, []);
+
+  useEffect(() => {
+    if (!day || contributionCount === 0) return;
+    const cachedResult = cached.current.get(day);
+    if (cachedResult && Date.now() - cachedResult.at < 60_000) {
+      setResult({ day, value: cachedResult.value });
+      return;
+    }
+    const request = new AbortController();
+    const delay = window.setTimeout(() => {
+      void readPublicCommits(day, request.signal)
+        .then((value) => {
+          if (request.signal.aborted) return;
+          cached.current.set(day, { value, at: Date.now() });
+          setResult({ day, value });
+        })
+        .catch(() => {
+          if (!request.signal.aborted) setResult({ day, value: null });
+        });
+    }, selected === pinned ? 0 : 250);
+    return () => {
+      window.clearTimeout(delay);
+      request.abort();
+    };
+  }, [day, contributionCount, pinned, selected]);
+
+  function moveFocus(event: KeyboardEvent<HTMLButtonElement>, index: number) {
+    const keys: Record<string, number> = {
+      ArrowLeft: index - 7,
+      ArrowRight: index + 7,
+      ArrowUp: index - 1,
+      ArrowDown: index + 1,
+      Home: 0,
+      End: levels.length - 1,
+    };
+    if (event.key === "Escape") {
+      setPinned(null);
+      setPreview(null);
+      return;
+    }
+    const next = keys[event.key];
+    if (typeof next !== "number") return;
+    event.preventDefault();
+    cells.current[Math.min(levels.length - 1, Math.max(0, next))]?.focus();
+  }
+
   return (
     <section className="github-section" aria-labelledby="github-title">
       <div className="github-heading">
@@ -1007,40 +1083,49 @@ function GitHubActivity() {
           </li>
         </ul>
         <figure className="github-calendar">
-          <div className="github-months" aria-hidden="true">
-            {markers.map(({ week, label }) => (
-              <span key={week} style={{ insetInlineStart: `${(week / columns) * 100}%` }}>
-                {label}
-              </span>
-            ))}
+          <div className="github-calendar-scroll" ref={scroll}>
+            <div className="github-calendar-track" style={{ "--weeks": columns } as CSSProperties}>
+              <div className="github-months" aria-hidden="true">
+                {markers.map(({ week, label }) => (
+                  <span key={week} style={{ insetInlineStart: `${(week / columns) * 100}%` }}>
+                    {label}
+                  </span>
+                ))}
+              </div>
+              <div
+                className="github-days"
+                role="group"
+                aria-label="Daily GitHub contributions"
+                aria-describedby="github-calendar-help"
+                onPointerLeave={() => setPreview(null)}
+              >
+                {[...levels].map((level, i) => {
+                  const date = dateAt(i);
+                  const key = date.toISOString().slice(0, 10);
+                  const count = counts[i] ?? 0;
+                  return (
+                    <button
+                      key={key}
+                      type="button"
+                      ref={(element) => { cells.current[i] = element; }}
+                      data-day={key}
+                      data-level={level}
+                      tabIndex={focusIndex === i ? 0 : -1}
+                      aria-label={`${utcDate.format(date)}: ${formatCount.format(count)} ${count === 1 ? "contribution" : "contributions"}`}
+                      aria-pressed={pinned === i}
+                      aria-controls="github-day-detail"
+                      style={{ gridColumn: Math.floor((i + offset) / 7) + 1, gridRow: ((i + offset) % 7) + 1 }}
+                      onFocus={() => { setFocusIndex(i); setPreview(i); }}
+                      onBlur={() => setPreview(null)}
+                      onPointerEnter={(event) => { if (event.pointerType === "mouse") setPreview(i); }}
+                      onClick={() => { setPinned(i); setPreview(null); }}
+                      onKeyDown={(event) => moveFocus(event, i)}
+                    />
+                  );
+                })}
+              </div>
+            </div>
           </div>
-          <svg
-            viewBox={`0 0 ${columns * 12 - 2} 82`}
-            role="img"
-            aria-label="Daily GitHub contribution heatmap, oldest on the left, busiest days in darker orange"
-          >
-            {[...levels].map((level, i) => {
-              const date = new Date(start.getTime());
-              date.setUTCDate(date.getUTCDate() + i);
-              const count = counts[i] ?? 0;
-              return (
-                <rect
-                  key={i}
-                  data-level={level}
-                  x={Math.floor((i + offset) / 7) * 12}
-                  y={((i + offset) % 7) * 12}
-                  width="10"
-                  height="10"
-                >
-                  <title>
-                    {`${formatCount.format(count)} ${
-                      count === 1 ? "contribution" : "contributions"
-                    } on ${utcDate.format(date)}`}
-                  </title>
-                </rect>
-              );
-            })}
-          </svg>
           <figcaption className="github-caption">
             <span>
               Profile snapshot: <time dateTime={from}>{utcDate.format(start)}</time> to{" "}
@@ -1054,6 +1139,44 @@ function GitHubActivity() {
               More
             </span>
           </figcaption>
+          <p className="github-help" id="github-calendar-help">
+            Hover to preview. Click or tap to keep a day open. Scroll sideways or use arrow keys to
+            reach more days.
+          </p>
+          <div id="github-day-detail" className="github-day-detail">
+            <p role="status">
+              {day && selectedDate ? (
+                <>
+                  <strong>{utcDate.format(selectedDate)}</strong>{" · "}
+                  {formatCount.format(contributionCount)} {contributionCount === 1 ? "contribution" : "contributions"}
+                  {contributionCount === 0 ? " · No recorded activity" :
+                    currentResult === undefined ? " · Finding public commits…" :
+                    currentResult === null ? " · GitHub search is unavailable right now" :
+                    currentResult.commits.length === 0 ? " · No matching public commits" :
+                    ` · ${currentResult.commits.length} public ${currentResult.commits.length === 1 ? "commit" : "commits"}${currentResult.limited ? " shown" : ""}`}
+                </>
+              ) : "Choose a day to see public commits."}
+            </p>
+            {day && contributionCount > 0 && (
+              <>
+                {currentResult && currentResult.commits.length > 0 && (
+                  <ul>
+                    {currentResult.commits.map((commit) => (
+                      <li key={commit.href}>
+                        <a href={commit.href} target="_blank" rel="noopener noreferrer">
+                          {commit.repo} <code>{commit.sha}</code>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                <a href={publicCommitSearchLink(day)} target="_blank" rel="noopener noreferrer">
+                  Search all public commits for this day on GitHub <ArrowUpRight size={12} aria-hidden="true" />
+                </a>
+                <p className="github-help">Contribution totals can also include non-commit activity.</p>
+              </>
+            )}
+          </div>
         </figure>
       </div>
     </section>
