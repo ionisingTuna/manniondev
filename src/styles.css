@@ -900,30 +900,179 @@ html {
   font-size: clamp(1.55rem, 3.4vw, 2.15rem);
 }
 
-.work-stamp {
-  display: grid;
-  justify-items: center;
-  align-content: center;
-  width: clamp(7rem, 15vw, 9.4rem);
-  padding: 0.48rem;
-  border: 1px dashed var(--work-blue);
+.tuna-tank {
+  width: clamp(11rem, 23vw, 16rem);
+  min-width: 0;
+  border: 1px solid var(--work-blue);
   background: var(--work-wash);
   color: var(--work-blue);
   box-shadow: 3px 3px 0 var(--work-blue);
-  transform: rotate(5deg);
 }
 
-.work-stamp svg {
+.tuna-label,
+.tuna-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem;
+  padding-inline: 0.65rem;
+}
+
+.tuna-label {
+  padding-block: 0.5rem;
+  border-bottom: 1px dashed currentColor;
+  font:
+    750 clamp(0.57rem, 1vw, 0.67rem) / 1.2 ui-monospace,
+    monospace;
+  letter-spacing: 0.06em;
+}
+
+.tuna-feed {
   display: block;
   width: 100%;
-  max-height: 4.4rem;
+  cursor: pointer;
+  text-align: left;
+  font-size: 0.82rem;
+  font-weight: 750;
 }
 
-.stamp-caption {
-  font:
-    800 clamp(0.52rem, 1vw, 0.61rem) / 1.25 ui-monospace,
-    monospace;
-  letter-spacing: 0.11em;
+.tuna-feed > span {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 0.65rem;
+  border-top: 1px dashed currentColor;
+  background: var(--work-marker);
+}
+
+.tuna-feed:hover > span {
+  background: var(--work-punch);
+}
+
+.tuna-feed:focus-visible,
+.tuna-pause:focus-visible {
+  position: relative;
+  z-index: 1;
+  outline: 2px solid var(--work-ink);
+  outline-offset: -2px;
+}
+
+.tuna-feed svg {
+  display: block;
+  width: 100%;
+  height: clamp(3.25rem, 8vw, 5.25rem);
+}
+
+.tuna-currents {
+  fill: none;
+  stroke: currentColor;
+  opacity: 0.25;
+  stroke-dasharray: 3 4;
+}
+
+.tuna-swim {
+  transform: translate(78px, 24px);
+  animation: tuna-swim 9s ease-in-out infinite;
+}
+
+.tuna-turn {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: tuna-turn 9s linear infinite;
+}
+
+.tuna-tank[data-paused="true"] :is(.tuna-swim, .tuna-turn) {
+  animation-play-state: paused;
+}
+
+@keyframes tuna-swim {
+  0%,
+  100% {
+    transform: translate(20px, 24px);
+  }
+  28% {
+    transform: translate(96px, 12px);
+  }
+  50% {
+    transform: translate(136px, 27px);
+  }
+  75% {
+    transform: translate(76px, 35px);
+  }
+}
+
+@keyframes tuna-turn {
+  0%,
+  46% {
+    transform: scaleX(-1);
+  }
+  51%,
+  95% {
+    transform: scaleX(1);
+  }
+  100% {
+    transform: scaleX(-1);
+  }
+}
+
+.tuna-nibble {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: tuna-nibble 360ms ease-out;
+}
+
+@keyframes tuna-nibble {
+  40% {
+    transform: rotate(-9deg) scale(1.08);
+  }
+}
+
+.tuna-bubbles {
+  fill: var(--work-punch);
+  stroke: var(--work-blue);
+  stroke-width: 1.5;
+  animation: tuna-bubbles 750ms ease-out both;
+}
+
+@keyframes tuna-bubbles {
+  to {
+    opacity: 0;
+    transform: translateY(-24px);
+  }
+}
+
+.tuna-controls {
+  border-top: 1px solid var(--work-blue);
+  font-size: 0.75rem;
+}
+
+.tuna-status {
+  min-height: 2rem;
+  display: inline-flex;
+  align-items: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.tuna-pause {
+  min-height: 44px;
+  padding-inline: 0.25rem;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tuna-swim,
+  .tuna-turn,
+  .tuna-nibble,
+  .tuna-bubbles {
+    animation: none;
+  }
+
+  .tuna-pause {
+    display: none;
+  }
 }
 
 .stamp-fish {
@@ -1052,8 +1201,9 @@ html {
     display: block;
   }
 
-  .intro-section .work-stamp {
-    display: none;
+  .intro-section .tuna-tank {
+    width: min(100%, 18rem);
+    margin-top: 1rem;
   }
 }
 
