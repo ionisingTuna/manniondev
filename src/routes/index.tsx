@@ -130,11 +130,11 @@ function Index() {
             <p className="work-kicker">
               <span aria-hidden="true" /> Software portfolio
             </p>
-            <h1 id="intro-title">Hi, I'm Bren Mannion.</h1>
+            <h1 id="intro-title">Hey, I'm Bren.</h1>
             <p className="intro-role">Full-stack software engineer based in Berlin.</p>
             <p className="intro-description">
-              I build web apps with a focus on frontend and design. I founded Zero Fluency, a
-              language-learning app, and build smaller tools for things I do every day.
+              I build apps with a focus on good design. I founded Zero Fluency, a
+              language-learning app, amongst some other in the works. I also build smaller tools for things I do every day.
             </p>
             <div className="intro-actions">
               <a className="intro-primary" href="#work">
@@ -258,6 +258,22 @@ function Index() {
               </article>
             )}
 
+            {shown.has("yapcloak") && (
+              <article id="project-yapcloak" tabIndex={-1} className="project-card">
+                <div className="project-art" aria-hidden="true">
+                  <img src="/card-yapcloak.jpg" alt="" loading="lazy" />
+                </div>
+                <div className="project-info">
+                  <p className="project-label">Anonymous Q&A</p>
+                  <h3>YapCloak</h3>
+                  <p>Create a room for anonymous questions, with real-time votes and reactions.</p>
+                  <a href="https://yapcloak.xyz" target="_blank" rel="noopener noreferrer">
+                    yapcloak.xyz <ArrowUpRight size={13} />
+                  </a>
+                </div>
+              </article>
+            )}
+
             {shown.has("number-buddy") && (
               <article id="project-number-buddy" tabIndex={-1} className="project-card">
                 <div className="project-art" aria-hidden="true">
@@ -304,26 +320,6 @@ function Index() {
               </article>
             )}
 
-            {shown.has("my-ledger") && (
-              <article id="project-my-ledger" tabIndex={-1} className="project-card">
-                <div className="project-art" aria-hidden="true">
-                  <img src="/card-my-ledger.jpg" alt="" loading="lazy" />
-                </div>
-                <div className="project-info">
-                  <p className="project-label">Personal finance</p>
-                  <h3>My Ledger</h3>
-                  <p>Track income and expenses in euros, with entries saved in the browser.</p>
-                  <a
-                    href="https://tidy-tally-trail.lovable.app"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Open My Ledger <ArrowUpRight size={13} />
-                  </a>
-                </div>
-              </article>
-            )}
-
             {shown.has("jobs-of-now") && (
               <article id="project-jobs-of-now" tabIndex={-1} className="project-card">
                 <div className="project-art" aria-hidden="true">
@@ -344,17 +340,50 @@ function Index() {
               </article>
             )}
 
-            {shown.has("yapcloak") && (
-              <article id="project-yapcloak" tabIndex={-1} className="project-card">
-                <div className="project-art" aria-hidden="true">
-                  <img src="/card-yapcloak.jpg" alt="" loading="lazy" />
+            {shown.has("typenado") && (
+              <article id="project-typenado" tabIndex={-1} className="project-card">
+                <div className="project-art pomo-art" aria-hidden="true">
+                  <div className="pomo-art-face">
+                    <span>98% ACCURACY</span>
+                    <strong>62 WPM</strong>
+                    <div className="pomo-art-ticks">
+                      <i />
+                      <i />
+                      <i />
+                      <i />
+                      <i />
+                    </div>
+                  </div>
                 </div>
                 <div className="project-info">
-                  <p className="project-label">Anonymous Q&A</p>
-                  <h3>YapCloak</h3>
-                  <p>Create a room for anonymous questions, with real-time votes and reactions.</p>
-                  <a href="https://yapcloak.xyz" target="_blank" rel="noopener noreferrer">
-                    yapcloak.xyz <ArrowUpRight size={13} />
+                  <p className="project-label">Typing test</p>
+                  <h3>TypeNado</h3>
+                  <p>
+                    A minimalist one-minute typing test. Type a stream of words and get your speed
+                    in words per minute and your accuracy.
+                  </p>
+                  <a href="https://typenado.lovable.app" target="_blank" rel="noopener noreferrer">
+                    Open TypeNado <ArrowUpRight size={13} aria-hidden="true" />
+                  </a>
+                </div>
+              </article>
+            )}
+
+            {shown.has("my-ledger") && (
+              <article id="project-my-ledger" tabIndex={-1} className="project-card">
+                <div className="project-art" aria-hidden="true">
+                  <img src="/card-my-ledger.jpg" alt="" loading="lazy" />
+                </div>
+                <div className="project-info">
+                  <p className="project-label">Personal finance</p>
+                  <h3>My Ledger</h3>
+                  <p>Track income and expenses in euros, with entries saved in the browser.</p>
+                  <a
+                    href="https://tidy-tally-trail.lovable.app"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Open My Ledger <ArrowUpRight size={13} />
                   </a>
                 </div>
               </article>
@@ -418,34 +447,6 @@ function Index() {
               </article>
             )}
 
-            {shown.has("typenado") && (
-              <article id="project-typenado" tabIndex={-1} className="project-card">
-                <div className="project-art pomo-art" aria-hidden="true">
-                  <div className="pomo-art-face">
-                    <span>98% ACCURACY</span>
-                    <strong>62 WPM</strong>
-                    <div className="pomo-art-ticks">
-                      <i />
-                      <i />
-                      <i />
-                      <i />
-                      <i />
-                    </div>
-                  </div>
-                </div>
-                <div className="project-info">
-                  <p className="project-label">Typing test</p>
-                  <h3>TypeNado</h3>
-                  <p>
-                    A minimalist one-minute typing test. Type a stream of words and get your speed
-                    in words per minute and your accuracy.
-                  </p>
-                  <a href="https://typenado.lovable.app" target="_blank" rel="noopener noreferrer">
-                    Open TypeNado <ArrowUpRight size={13} aria-hidden="true" />
-                  </a>
-                </div>
-              </article>
-            )}
 
             {shown.has("wanderwort") && (
               <article id="project-wanderwort" tabIndex={-1} className="project-card">
@@ -855,7 +856,7 @@ const monthName = new Intl.DateTimeFormat("en-GB", {
 const formatCount = new Intl.NumberFormat("en-GB");
 
 function GitHubActivity() {
-  const { from, through, total, activeDays, publicRepos, levels } = githubActivity;
+  const { from, through, total, activeDays, publicRepos, counts, levels } = githubActivity;
   const start = new Date(from);
   const offset = start.getUTCDay();
   const columns = Math.ceil((offset + levels.length) / 7);
@@ -898,16 +899,26 @@ function GitHubActivity() {
             role="img"
             aria-label="Daily GitHub contribution heatmap, oldest on the left, busiest days in darker orange"
           >
-            {[...levels].map((level, i) => (
-              <rect
-                key={i}
-                data-level={level}
-                x={Math.floor((i + offset) / 7) * 12}
-                y={((i + offset) % 7) * 12}
-                width="10"
-                height="10"
-              />
-            ))}
+            {[...levels].map((level, i) => {
+              const date = new Date(start.getTime());
+              date.setUTCDate(date.getUTCDate() + i);
+              const count = counts[i];
+              return (
+                <rect
+                  key={i}
+                  data-level={level}
+                  x={Math.floor((i + offset) / 7) * 12}
+                  y={((i + offset) % 7) * 12}
+                  width="10"
+                  height="10"
+                >
+                  <title>
+                    {formatCount.format(count)} {count === 1 ? "contribution" : "contributions"} on{" "}
+                    {utcDate.format(date)}
+                  </title>
+                </rect>
+              );
+            })}
           </svg>
           <figcaption className="github-caption">
             <span>

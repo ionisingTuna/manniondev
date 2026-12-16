@@ -66,6 +66,7 @@ const snapshot = {
   total,
   activeDays: days.filter(([, count]) => count > 0).length,
   publicRepos: profile.public_repos,
+  counts: days.map(([, count]) => count),
   levels: days.map(([, , level]) => level).join(""),
 };
 await writeFile(
