@@ -144,7 +144,7 @@ function Index() {
               </a>
             </div>
           </div>
-          <WorkbenchStamp />
+          <TunaTank />
         </section>
         <section className="work-section" id="work" aria-labelledby="work-title" tabIndex={-1}>
           <h2 id="work-title" className="work-title">
@@ -777,33 +777,57 @@ function Index() {
   );
 }
 
-function WorkbenchStamp() {
+function TunaTank() {
+  const [fed, setFed] = useState(0);
+  const [paused, setPaused] = useState(false);
+
   return (
-    <div className="work-stamp" aria-hidden="true">
-      <span className="stamp-caption">DUBLIN / BERLIN</span>
-      <svg viewBox="0 0 145 86" focusable="false">
-        <g
-          className="stamp-spark"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-        >
-          <path d="M27 9v13m-7-7h14M118 16v14m-7-7h14M108 66v10m-5-5h10" />
-        </g>
-        <path
-          className="stamp-fish"
-          d="M20 41c16-18 39-23 61-12l9-9 3 16 6 4 22-12-4 22 4 19-24-14C71 74 38 69 20 48l-8-3z"
-        />
-        <path
-          className="stamp-wire"
-          d="M49 51h10l8-8h15m-14 9h11l8-5h12M55 38l4 4-4 5m-28-4 6 2-7 3"
-        />
-        <circle cx="40" cy="39" r="2.5" fill="currentColor" />
-        <circle cx="82" cy="43" r="2" fill="currentColor" />
-        <circle cx="99" cy="47" r="2" fill="currentColor" />
-      </svg>
-      <span className="stamp-caption">IONISINGTUNA</span>
+    <div className="tuna-tank" data-paused={paused}>
+      <div className="tuna-label" aria-hidden="true">
+        <span>IONISINGTUNA</span>
+        <span>01 / THE TANK</span>
+      </div>
+      <button className="tuna-feed" type="button" onClick={() => setFed((count) => count + 1)}>
+        <svg viewBox="0 0 240 82" aria-hidden="true" focusable="false">
+          <path className="tuna-currents" d="M0 18h37m127 32h76M0 67h51m128-55h61" />
+          <g className="tuna-swim">
+            <g className="tuna-turn">
+              <g key={fed} className={fed ? "tuna-nibble" : undefined}>
+                <g transform="scale(.78) translate(-12 -20)">
+                  <path
+                    className="stamp-fish"
+                    d="M20 41c16-18 39-23 61-12l9-9 3 16 6 4 22-12-4 22 4 19-24-14C71 74 38 69 20 48l-8-3z"
+                  />
+                  <path
+                    className="stamp-wire"
+                    d="M49 51h10l8-8h15m-14 9h11l8-5h12M55 38l4 4-4 5m-28-4 6 2-7 3"
+                  />
+                  <circle cx="40" cy="39" r="2.5" fill="currentColor" />
+                  <circle cx="82" cy="43" r="2" fill="currentColor" />
+                </g>
+              </g>
+            </g>
+          </g>
+          {fed > 0 && (
+            <g key={fed} className="tuna-bubbles">
+              <circle cx="99" cy="39" r="4" />
+              <circle cx="121" cy="52" r="5.5" />
+              <circle cx="141" cy="34" r="3" />
+            </g>
+          )}
+        </svg>
+        <span>
+          Feed the tuna <span aria-hidden="true">+</span>
+        </span>
+      </button>
+      <div className="tuna-controls">
+        <span className="tuna-status" role="status">
+          {fed === 0 ? "Hungry" : `Snacks: ${fed}`}
+        </span>
+        <button className="tuna-pause" type="button" onClick={() => setPaused((value) => !value)}>
+          {paused ? "Resume swim" : "Pause swim"}
+        </button>
+      </div>
     </div>
   );
 }
