@@ -10,9 +10,11 @@ import {
   GraduationCap,
   Languages,
   Linkedin,
+  Moon,
   Palette,
   Server,
   Shuffle,
+  Sun,
   Wrench,
 } from "lucide-react";
 import githubActivity from "../lib/github-activity.json";
@@ -80,6 +82,92 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
+const PROJECT_SHOTS = {
+  "soup-notes": {
+    fallback: "/assets/card-soup-notes-800-e8b2c1a5da.webp",
+    sources: "/assets/card-soup-notes-400-eafd155840.webp 400w, /assets/card-soup-notes-800-e8b2c1a5da.webp 800w",
+  },
+  "typenado": {
+    fallback: "/assets/card-typenado-800-f493ce3ad9.webp",
+    sources: "/assets/card-typenado-400-9e310a822d.webp 400w, /assets/card-typenado-800-f493ce3ad9.webp 800w",
+  },
+  "zero-fluency": {
+    fallback: "/assets/card-zero-fluency-800-3dfa809b8c.webp",
+    sources: "/assets/card-zero-fluency-400-61bcaa9f8a.webp 400w, /assets/card-zero-fluency-800-3dfa809b8c.webp 800w, /assets/card-zero-fluency-1440-5dd9bd5d34.webp 1440w",
+  },
+  "yapcloak": {
+    fallback: "/assets/card-yapcloak-800-f0118b2c4c.webp",
+    sources: "/assets/card-yapcloak-400-e5d9d18170.webp 400w, /assets/card-yapcloak-800-f0118b2c4c.webp 800w",
+  },
+  "jobs-of-now": {
+    fallback: "/assets/card-jobs-of-now-800-aecc76ec35.webp",
+    sources: "/assets/card-jobs-of-now-400-32828d113b.webp 400w, /assets/card-jobs-of-now-800-aecc76ec35.webp 800w",
+  },
+  "my-ledger": {
+    fallback: "/assets/card-my-ledger-800-6206cb898b.webp",
+    sources: "/assets/card-my-ledger-400-9a89ac16d7.webp 400w, /assets/card-my-ledger-800-6206cb898b.webp 800w",
+  },
+} as const;
+
+function ProjectShot({
+  project,
+  featured = false,
+}: {
+  project: keyof typeof PROJECT_SHOTS;
+  featured?: boolean;
+}) {
+  const { fallback, sources } = PROJECT_SHOTS[project];
+  return (
+    <img
+      src={fallback}
+      srcSet={sources}
+      sizes={
+        featured
+          ? "(min-width: 1200px) 686px, (min-width: 740px) 57vw, 92vw"
+          : "(min-width: 1200px) 356px, (min-width: 840px) 30vw, (min-width: 520px) 46vw, 92vw"
+      }
+      width={900}
+      height={400}
+      loading="lazy"
+      decoding="async"
+      alt=""
+    />
+  );
+}
+
+function ThemeToggle() {
+  const [dark, setDark] = useState(false);
+
+  useEffect(() => {
+    const system = window.matchMedia("(prefers-color-scheme: dark)");
+    const sync = () => {
+      const choice = document.documentElement.dataset["theme"];
+      setDark(choice ? choice === "dark" : system.matches);
+    };
+    sync();
+    system.addEventListener("change", sync);
+    return () => system.removeEventListener("change", sync);
+  }, []);
+
+  function toggleTheme() {
+    const theme = dark ? "light" : "dark";
+    document.documentElement.dataset["theme"] = theme;
+    setDark(!dark);
+    try {
+      localStorage.setItem("mannion-theme", theme);
+    } catch {
+      // The button still works for this page when storage is blocked.
+    }
+  }
+
+  return (
+    <button className="theme-toggle" type="button" onClick={toggleTheme}>
+      {dark ? <Sun size={15} aria-hidden="true" /> : <Moon size={15} aria-hidden="true" />}
+      <span>{dark ? "Light mode" : "Dark mode"}</span>
+    </button>
+  );
+}
+
 function Index() {
   const [filter, setFilter] = useState<ProjectFilter>("All");
   const [pick, setPick] = useState<ProjectSummary | null>(null);
@@ -123,6 +211,7 @@ function Index() {
           <a href="#experience">Experience</a>
           <a href="#about">About</a>
           <a href="#contact">Contact</a>
+          <ThemeToggle />
         </nav>
       </header>
       <main>
@@ -196,7 +285,7 @@ function Index() {
                 className="project-card project-card-featured"
               >
                 <div className="project-art" aria-hidden="true">
-                  <img src="/card-zero-fluency.jpg" alt="" fetchPriority="high" />
+                  <ProjectShot project="zero-fluency" featured />
                 </div>
                 <div className="project-info">
                   <p className="project-label">Featured project · Founder & engineer</p>
@@ -262,7 +351,7 @@ function Index() {
             {shown.has("yapcloak") && (
               <article id="project-yapcloak" tabIndex={-1} className="project-card">
                 <div className="project-art" aria-hidden="true">
-                  <img src="/card-yapcloak.jpg" alt="" loading="lazy" />
+                  <ProjectShot project="yapcloak" />
                 </div>
                 <div className="project-info">
                   <p className="project-label">Anonymous Q&A</p>
@@ -324,7 +413,7 @@ function Index() {
             {shown.has("jobs-of-now") && (
               <article id="project-jobs-of-now" tabIndex={-1} className="project-card">
                 <div className="project-art" aria-hidden="true">
-                  <img src="/card-jobs-of-now.jpg" alt="" loading="lazy" />
+                  <ProjectShot project="jobs-of-now" />
                 </div>
                 <div className="project-info">
                   <p className="project-label">Job search</p>
@@ -343,18 +432,8 @@ function Index() {
 
             {shown.has("typenado") && (
               <article id="project-typenado" tabIndex={-1} className="project-card">
-                <div className="project-art pomo-art" aria-hidden="true">
-                  <div className="pomo-art-face">
-                    <span>98% ACCURACY</span>
-                    <strong>62 WPM</strong>
-                    <div className="pomo-art-ticks">
-                      <i />
-                      <i />
-                      <i />
-                      <i />
-                      <i />
-                    </div>
-                  </div>
+                <div className="project-art" aria-hidden="true">
+                  <ProjectShot project="typenado" />
                 </div>
                 <div className="project-info">
                   <p className="project-label">Typing test</p>
@@ -373,7 +452,7 @@ function Index() {
             {shown.has("my-ledger") && (
               <article id="project-my-ledger" tabIndex={-1} className="project-card">
                 <div className="project-art" aria-hidden="true">
-                  <img src="/card-my-ledger.jpg" alt="" loading="lazy" />
+                  <ProjectShot project="my-ledger" />
                 </div>
                 <div className="project-info">
                   <p className="project-label">Personal finance</p>
@@ -392,13 +471,8 @@ function Index() {
 
             {shown.has("soup-notes") && (
               <article id="project-soup-notes" tabIndex={-1} className="project-card">
-                <div className="project-art soup-art" aria-hidden="true">
-                  <div className="soup-art-face">
-                    <span>ONE NOTE</span>
-                    <i />
-                    <i />
-                    <i className="soup-art-short" />
-                  </div>
+                <div className="project-art" aria-hidden="true">
+                  <ProjectShot project="soup-notes" />
                 </div>
                 <div className="project-info">
                   <p className="project-label">Local-first notes</p>
@@ -948,7 +1022,7 @@ function GitHubActivity() {
             {[...levels].map((level, i) => {
               const date = new Date(start.getTime());
               date.setUTCDate(date.getUTCDate() + i);
-              const count = counts[i];
+              const count = counts[i] ?? 0;
               return (
                 <rect
                   key={i}
