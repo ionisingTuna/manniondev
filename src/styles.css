@@ -1082,6 +1082,109 @@ html {
   stroke-linejoin: round;
 }
 
+/* Scroll fish: rides the right edge, swimming down as you scroll down */
+.scroll-fish {
+  --fish-p: 0;
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline-end: clamp(0.4rem, 1.6vw, 1.25rem);
+  z-index: 3;
+  width: clamp(3.5rem, 7vw, 5.75rem);
+  pointer-events: none;
+  color: var(--work-blue);
+  transform: translateY(calc(12vh + var(--fish-p) * 66vh));
+  transition: transform 700ms cubic-bezier(0.22, 0.9, 0.3, 1);
+}
+
+.scroll-fish svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.scroll-fish-tilt {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 500ms ease;
+}
+
+.scroll-fish[data-dir="down"] .scroll-fish-tilt {
+  transform: rotate(-16deg);
+}
+
+.scroll-fish[data-dir="up"] .scroll-fish-tilt {
+  transform: rotate(16deg);
+}
+
+.scroll-fish-bob {
+  animation: scroll-fish-bob 3.2s ease-in-out infinite;
+}
+
+@keyframes scroll-fish-bob {
+  0%,
+  100% {
+    transform: translateY(-2px);
+  }
+  50% {
+    transform: translateY(2px);
+  }
+}
+
+.scroll-fish-body {
+  fill: var(--project-surface);
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linejoin: round;
+}
+
+.scroll-fish-stripes {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.scroll-fish-eye {
+  fill: currentColor;
+}
+
+.scroll-fish-bubbles {
+  fill: var(--work-punch);
+  stroke: var(--work-blue);
+  stroke-width: 1.2;
+  animation: scroll-fish-bubbles 2.6s ease-in-out infinite;
+}
+
+@keyframes scroll-fish-bubbles {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+
+@media (max-width: 519px) {
+  .scroll-fish {
+    width: 3rem;
+    inset-inline-end: 0.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-fish {
+    transition: none;
+  }
+
+  .scroll-fish-bob,
+  .scroll-fish-bubbles {
+    animation: none;
+  }
+}
+
 .stamp-wire {
   fill: none;
   stroke: currentColor;
