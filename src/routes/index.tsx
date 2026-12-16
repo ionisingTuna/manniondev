@@ -26,6 +26,7 @@ const VISIBLE_PROJECTS: ReadonlySet<string> = new Set([
   "soup-notes",
   "wing-bar",
   "my-ledger",
+  "typenado",
 ]);
 
 const PROJECT_FILTERS = ["All", "Learn & share", "Tools", "Berlin"] as const;
@@ -39,6 +40,7 @@ const PROJECT_INDEX = [
   { key: "yapcloak", name: "YapCloak", filter: "Learn & share" },
   { key: "soup-notes", name: "Soup Notes", filter: "Tools" },
   { key: "wing-bar", name: "Wing Bar", filter: "Tools" },
+  { key: "typenado", name: "TypeNado", filter: "Tools" },
   { key: "number-buddy", name: "Number Buddy", filter: "Tools" },
   { key: "knowyou", name: "KnowYou", filter: "Learn & share" },
   { key: "wanderwort", name: "Wanderwort", filter: "Berlin" },
@@ -400,6 +402,39 @@ function Index() {
                     rel="noopener noreferrer"
                   >
                     View on GitHub <ArrowUpRight size={13} />
+                  </a>
+                </div>
+              </article>
+            )}
+
+            {shown.has("typenado") && (
+              <article id="project-typenado" tabIndex={-1} className="project-card">
+                <div className="project-art pomo-art" aria-hidden="true">
+                  <div className="pomo-art-face">
+                    <span>98% ACCURACY</span>
+                    <strong>62 WPM</strong>
+                    <div className="pomo-art-ticks">
+                      <i />
+                      <i />
+                      <i />
+                      <i />
+                      <i />
+                    </div>
+                  </div>
+                </div>
+                <div className="project-info">
+                  <p className="project-label">Typing test</p>
+                  <h2>TypeNado</h2>
+                  <p>
+                    A minimalist one-minute typing test. Type a stream of words and get your speed
+                    in words per minute and your accuracy.
+                  </p>
+                  <a
+                    href="https://typenado.lovable.app"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Open TypeNado <ArrowUpRight size={13} aria-hidden="true" />
                   </a>
                 </div>
               </article>
@@ -852,3 +887,4 @@ function GitHubActivity() {
     </section>
   );
 }
+
