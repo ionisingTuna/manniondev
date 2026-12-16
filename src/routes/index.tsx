@@ -573,18 +573,6 @@ function Index() {
               </div>
             </article>
             <article className="xp-item">
-              <span className="xp-dates">MAY 2026 - PRESENT</span>
-              <div className="xp-body">
-                <h3>
-                  Freelance Software Engineer <span className="xp-co">Berlin · Remote</span>
-                </h3>
-                <p>
-                  Full-stack web apps, API integrations and workflow automation for remote clients,
-                  from scoping to launch, using React, TypeScript, Node.js and Supabase.
-                </p>
-              </div>
-            </article>
-            <article className="xp-item">
               <span className="xp-dates">OCT 2024 - APR 2026</span>
               <div className="xp-body">
                 <h3>
@@ -621,6 +609,7 @@ function Index() {
                   async flows. Automated pre-release checks with Ansible, Python and CI, built
                   internal REST APIs on Linux and Docker, and managed interns through Git-based
                   review.
+                  Automated internal workflows, build internal development tools.
                 </p>
               </div>
             </article>
@@ -691,20 +680,17 @@ function Index() {
               <p>
                 I'm Bren Mannion, an Irish (EU) software engineer living in Berlin. I've spent
                 three-plus years building enterprise web apps, workflow automation and internal
-                infrastructure: leading the React redesign of a production network-provisioning
-                interface at Klas Telecom, then launching Zero Fluency, my own language-learning
+                infrastructure, then launching Zero Fluency, my own language-learning
                 product. Before that I took two stealth startups through accelerator programmes, and
-                I still build small tools for myself, like Jobs Of Now and Soup Notes.
+                I still build small tools for myself, like Jobs Of Now, a local-first job search engine, and Späti Way, a compass for Berlin's late-night corner shops.
               </p>
               <p className="muted-copy">
-                Frontend and design are where I have the most fun, but I'm comfortable across the
-                stack. I studied at Dublin City University for three and a half years before leaving
-                for a full-time engineering role, and I hold a Certificate of Acting from the Dublin
+                I'm comfortable across the stack. I studied in Dublin City University for three and a half years before leaving
+                for a full-time engineering role.
+                Asides from software engineering, I hold a Certificate of Acting from the Dublin
                 Gaiety Theatre and a barista certification from Dublin Barista School. Outside work
-                I produce music as IonisingTuna, do acting and improv, and have been a scout leader
-                and a scare actor. I got into automation early: after school I started in bank data
-                entry and ended up in the legal team because of the scripts I wrote, and in college
-                I built a Chrome extension that showed the political leaning of news sources.
+                I produce music as IonisingTuna, do acting and improv, and have leadership experience, having been a scout leader.
+                I've had some acting experience, for example as a scare actor. 
               </p>
               <span className="about-tag">
                 <Code2 size={16} /> Software development
@@ -913,8 +899,9 @@ function GitHubActivity() {
                   height="10"
                 >
                   <title>
-                    {formatCount.format(count)} {count === 1 ? "contribution" : "contributions"} on{" "}
-                    {utcDate.format(date)}
+                    {`${formatCount.format(count)} ${
+                      count === 1 ? "contribution" : "contributions"
+                    } on ${utcDate.format(date)}`}
                   </title>
                 </rect>
               );
