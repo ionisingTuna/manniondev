@@ -29,6 +29,7 @@ import {
 const VISIBLE_PROJECTS: ReadonlySet<string> = new Set([
   "zero-fluency",
   "spaeti-way",
+  "the-wind-keeps-score",
   "jobs-of-now",
   "yapcloak",
   "soup-notes",
@@ -37,12 +38,13 @@ const VISIBLE_PROJECTS: ReadonlySet<string> = new Set([
   "typenado",
 ]);
 
-const PROJECT_FILTERS = ["All", "Learn & share", "Tools", "Berlin"] as const;
+const PROJECT_FILTERS = ["All", "Learn & share", "Tools", "Berlin", "Games"] as const;
 type ProjectFilter = (typeof PROJECT_FILTERS)[number];
 
 const PROJECT_INDEX = [
   { key: "zero-fluency", name: "Zero Fluency", filter: "Learn & share" },
   { key: "spaeti-way", name: "Späti Way", filter: "Berlin" },
+  { key: "the-wind-keeps-score", name: "The Wind Keeps Score", filter: "Games" },
   { key: "my-ledger", name: "My Ledger", filter: "Tools" },
   { key: "jobs-of-now", name: "Jobs Of Now", filter: "Tools" },
   { key: "yapcloak", name: "YapCloak", filter: "Learn & share" },
@@ -88,6 +90,10 @@ export const Route = createFileRoute("/")({
 });
 
 const PROJECT_SHOTS = {
+  "the-wind-keeps-score": {
+    fallback: "/assets/card-wind-800.webp",
+    sources: "/assets/card-wind-400.webp 400w, /assets/card-wind-800.webp 800w",
+  },
   "soup-notes": {
     fallback: "/assets/card-soup-notes-800-e8b2c1a5da.webp",
     sources: "/assets/card-soup-notes-400-eafd155840.webp 400w, /assets/card-soup-notes-800-e8b2c1a5da.webp 800w",
@@ -374,6 +380,25 @@ function Index() {
                     rel="noopener noreferrer"
                   >
                     Open Späti Way <ArrowUpRight size={13} aria-hidden="true" />
+                  </a>
+                </div>
+              </article>
+            )}
+
+            {shown.has("the-wind-keeps-score") && (
+              <article id="project-the-wind-keeps-score" tabIndex={-1} className="project-card">
+                <div className="project-art" aria-hidden="true">
+                  <ProjectShot project="the-wind-keeps-score" />
+                </div>
+                <div className="project-info">
+                  <p className="project-label">Browser survival game</p>
+                  <h3>The Wind Keeps Score</h3>
+                  <p>
+                    Explore a woodland, gather supplies, and craft tools before nightfall. Play solo
+                    on desktop or mobile.
+                  </p>
+                  <a href="https://wind.mannion.dev/" target="_blank" rel="noopener noreferrer">
+                    Play The Wind Keeps Score <ArrowUpRight size={13} aria-hidden="true" />
                   </a>
                 </div>
               </article>
