@@ -53,3 +53,5 @@ and anything Muse should know. Only you edit this section.
 
 - 2026-12-15, Muse: added coordination docs at Bren's request, with a
   division of labour proposal. No code changes.
+
+- 2026-12-17, Instinct: claiming branch `wind-portfolio-showcase` for one Selected work card linking to The Wind Keeps Score. Scope: `src/routes/index.tsx` and two new `public/assets/card-wind-*` screenshots. No other project cards or layout changes.
