@@ -857,8 +857,8 @@ function Index() {
               </p>
             </div>
             <div className="contact-links">
-              <a href="mailto:brendan@mannion.dev">
-                <AtSign size={17} strokeWidth={1.6} /> brendan@mannion.dev
+              <a href="mailto:bren@mannion.dev">
+                <AtSign size={17} strokeWidth={1.6} /> bren@mannion.dev
                 <ArrowUpRight className="arrow" size={15} />
               </a>
               <a href="https://github.com/ionisingtuna" target="_blank" rel="noopener noreferrer">
