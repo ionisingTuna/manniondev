@@ -19,6 +19,7 @@ import {
 } from "lucide-react";
 import { FiveWords, JobFeeds, WindClip, work, type WorkKey } from "../lib/portfolio-work";
 import githubActivity from "../lib/github-activity.json";
+import { rollingGithubActivity } from "../lib/rolling-github-activity";
 import {
   publicCommitSearchLink,
   readPublicCommits,
@@ -75,6 +76,7 @@ function WorkCardDetails({ project }: { project: WorkKey }) {
 }
 
 export const Route = createFileRoute("/")({
+  loader: () => new Date().toISOString().slice(0, 10),
   head: () => ({
     meta: [
       { title: "Bren Mannion - Full-Stack Software Engineer" },
@@ -190,6 +192,7 @@ function ThemeToggle() {
 }
 
 function Index() {
+  const asOf = Route.useLoaderData();
   const [expanded, setExpanded] = useState(false);
   const [fed, setFed] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -682,7 +685,7 @@ function Index() {
           </div>
         </section>
 
-        <GitHubActivity />
+        <GitHubActivity key={asOf} asOf={asOf} />
 
         <section className="xp-section" id="experience" aria-labelledby="xp-title">
           <div className="section-heading">
@@ -1000,22 +1003,26 @@ const utcDate = new Intl.DateTimeFormat("en-GB", {
   year: "numeric",
   timeZone: "UTC",
 });
-const monthName = new Intl.DateTimeFormat("en-GB", {
+const monthName = new Intl.DateTimeFormat("en-US", {
   month: "short",
   timeZone: "UTC",
 });
 const formatCount = new Intl.NumberFormat("en-GB");
 
-function GitHubActivity() {
-  const { from, through, total, activeDays, publicRepos, counts, levels } = githubActivity;
+function GitHubActivity({ asOf }: { asOf: string }) {
+  const { from, through, windowFrom, snapshotThrough, total, activeDays, publicRepos, counts, levels } =
+    rollingGithubActivity(githubActivity, asOf);
   const start = new Date(from);
   const offset = start.getUTCDay();
-  const columns = Math.ceil((offset + levels.length) / 7);
-  const markers = [0, 13, 26, 39].map((week) => {
-    const date = new Date(start.getTime());
-    date.setUTCDate(date.getUTCDate() + week * 7);
-    return { week, label: monthName.format(date) };
-  });
+  const columns = Math.max(1, Math.ceil((offset + levels.length) / 7));
+  const markers = new Map<number, string>();
+  for (let index = 0; index < levels.length; index++) {
+    const date = dateAt(index);
+    if (index === 0 || date.getUTCDate() === 1) {
+      const week = Math.floor((index + offset) / 7);
+      if (!markers.has(week)) markers.set(week, monthName.format(date));
+    }
+  }
   const [pinned, setPinned] = useState<number | null>(null);
   const [preview, setPreview] = useState<number | null>(null);
   const [focusIndex, setFocusIndex] = useState(levels.length - 1);
@@ -1098,21 +1105,20 @@ function GitHubActivity() {
       </div>
       <div className="github-panel">
         <ul className="github-metrics">
+          {levels.length > 0 && <>
+            <li><strong>{formatCount.format(total)}</strong> contributions</li>
+            <li><strong>{formatCount.format(activeDays)}</strong> active days</li>
+          </>}
           <li>
-            <strong>{formatCount.format(total)}</strong> contributions
-          </li>
-          <li>
-            <strong>{formatCount.format(activeDays)}</strong> active days
-          </li>
-          <li>
-            <strong>{formatCount.format(publicRepos)}</strong> public repos
+            <strong>{formatCount.format(publicRepos)}</strong> public repos at snapshot
           </li>
         </ul>
         <figure className="github-calendar">
-          <div className="github-calendar-scroll" ref={scroll}>
+          {levels.length === 0 && <p>No recorded activity snapshot in this date range.</p>}
+          {levels.length > 0 && <div className="github-calendar-scroll" ref={scroll}>
             <div className="github-calendar-track" style={{ "--weeks": columns } as CSSProperties}>
               <div className="github-months" aria-hidden="true">
-                {markers.map(({ week, label }) => (
+                {[...markers].map(([week, label]) => (
                   <span key={week} style={{ insetInlineStart: `${(week / columns) * 100}%` }}>
                     {label}
                   </span>
@@ -1121,7 +1127,7 @@ function GitHubActivity() {
               <div
                 className="github-days"
                 role="group"
-                aria-label="Daily GitHub contributions"
+                aria-label="Daily GitHub contributions in the last three months"
                 aria-describedby="github-calendar-help"
                 onPointerLeave={() => setPreview(null)}
               >
@@ -1151,11 +1157,12 @@ function GitHubActivity() {
                 })}
               </div>
             </div>
-          </div>
+          </div>}
           <figcaption className="github-caption">
             <span>
-              Profile snapshot: <time dateTime={from}>{utcDate.format(start)}</time> to{" "}
-              <time dateTime={through}>{utcDate.format(new Date(through))}</time>
+              Last three months: <time dateTime={windowFrom}>{utcDate.format(new Date(windowFrom))}</time> to{" "}
+              <time dateTime={asOf}>{utcDate.format(new Date(asOf))}</time>
+              {snapshotThrough < asOf && <> · Snapshot through <time dateTime={through}>{utcDate.format(new Date(through))}</time></>}
             </span>
             <span className="github-key" aria-hidden="true">
               Less
@@ -1165,7 +1172,7 @@ function GitHubActivity() {
               More
             </span>
           </figcaption>
-          <p className="github-help" id="github-calendar-help">
+          {levels.length > 0 && <><p className="github-help" id="github-calendar-help">
             Hover to preview. Click or tap to keep a day open. Scroll sideways or use arrow keys to
             reach more days.
           </p>
@@ -1202,7 +1209,7 @@ function GitHubActivity() {
                 <p className="github-help">Contribution totals can also include non-commit activity.</p>
               </>
             )}
-          </div>
+          </div></>}
         </figure>
       </div>
     </section>
