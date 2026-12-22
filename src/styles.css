@@ -1566,3 +1566,53 @@ html[data-theme="dark"] .portfolio {
   padding-inline-start: 1.1rem;
   list-style: disc;
 }
+
+/* Portfolio case studies, featured work and public CV */
+.tuna-placement-mobile { display: none; }
+@media (max-width: 519px) {
+  .tuna-placement-desktop { display: none; }
+  .tuna-placement-mobile { display: flex; justify-content: center; padding: .5rem 0; }
+  .tuna-placement-mobile .tuna-tank { width: min(100%, 18rem); }
+}
+.work-card-details, .feature-detail { margin-block: .85rem; }
+.work-card-details p, .feature-caption { font-size: .86rem; color: var(--muted-foreground); }
+.work-card-details p { margin-bottom: .3rem; }
+.feature-detail summary { cursor: pointer; font-weight: 700; }
+.feature-detail > div { margin-top: .6rem; }
+.feature-detail video { display: block; width: 100%; height: auto; border: 1px solid var(--portfolio-rule); }
+.feature-options { display: flex; gap: .4rem; flex-wrap: wrap; margin-block: .5rem; }
+.feature-detail button, .more-work-button, .print-cv button {
+  min-height: 44px; padding: .4rem .75rem; cursor: pointer; border: 1px solid var(--work-blue); color: var(--work-blue); background: var(--project-surface);
+}
+.feature-detail button[aria-pressed=true] { background: var(--work-wash); font-weight: 700; }
+.feature-detail button:disabled { cursor: default; }
+.project-shuffle.more-work-button { min-height: 44px; }
+.project-art-phone { background: var(--work-wash); }
+.project-art.project-art-phone img { object-fit: cover; object-position: center 58%; }
+@media (min-width: 520px) { .project-grid[data-curated=true] { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.feed-flow { display: grid; gap: .4rem 1rem; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-block: 1rem; }
+.feed-flow > div { border-top: 1px solid var(--portfolio-rule); padding-top: .4rem; }
+.feed-flow dt { font-weight: 700; }
+.feed-flow dd { margin: .25rem 0 0; }
+.feature-page { max-width: 50rem; margin-inline: auto; padding: clamp(1.2rem, 5vw, 3.5rem); line-height: 1.55; }
+.feature-page > header { margin-block: 1.5rem; border-bottom: 1px solid var(--portfolio-rule); padding-bottom: 1rem; }
+.feature-page h1 { font-size: clamp(2rem, 6vw, 3.5rem); line-height: 1.1; margin-block: .4rem; }
+.feature-page h2 { font-size: 1.4rem; margin-bottom: .5rem; }
+.feature-page .intro-primary { display: inline-flex; align-items: center; min-height: 44px; }
+.feature-kicker { font-size: .8rem; color: var(--work-blue); font-weight: 700; text-transform: uppercase; }
+.feature-image { display: block; width: 100%; height: auto; border: 1px solid var(--portfolio-rule); }
+.feature-image-phone { max-width: 23rem; }
+.case-study { padding-block: 1.2rem; }
+.case-study p { margin-block: .6rem; }
+.cv-roles { padding: 0; list-style: none; }
+.cv-roles li { break-inside: avoid; margin-bottom: .7rem; border-top: 1px solid var(--portfolio-rule); padding-top: .35rem; }
+.cv-roles h3 { margin: 0; font-size: 1rem; }
+.cv-roles p { margin: .15rem 0; }
+@media (max-width: 390px) { .feed-flow { grid-template-columns: 1fr; } }
+@media print {
+  .print-cv { max-width: none; padding: 0; color: black; background: white; font: 10.5pt/1.3 Georgia, serif; }
+  .print-cv .screen-only { display: none; }
+  .print-cv h1 { font-size: 21pt; }
+  .print-cv h2 { font-size: 13pt; }
+  .print-cv .feature-caption, .print-cv a { color: black; }
+}
