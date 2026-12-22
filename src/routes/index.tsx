@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import {
   ArrowUpRight,
@@ -17,6 +17,7 @@ import {
   Sun,
   Wrench,
 } from "lucide-react";
+import { FiveWords, JobFeeds, WindClip, work, type WorkKey } from "../lib/portfolio-work";
 import githubActivity from "../lib/github-activity.json";
 import {
   publicCommitSearchLink,
@@ -63,6 +64,15 @@ const PROJECT_INDEX = [
   filter: Exclude<ProjectFilter, "All">;
 }>;
 type ProjectSummary = (typeof PROJECT_INDEX)[number];
+const FEATURED_WORK: ReadonlySet<string> = new Set(["zero-fluency", "spaeti-way", "the-wind-keeps-score"]);
+
+function WorkCardDetails({ project }: { project: WorkKey }) {
+  return <div className="work-card-details">
+    <p><strong>My role:</strong> {work[project].contribution}</p>
+    <p><strong>Proof:</strong> {work[project].proof}</p>
+    <Link to="/work/$project" params={{ project }}>{project === "zero-fluency" ? "Read case study" : "Project page"} <ArrowUpRight size={13} aria-hidden="true" /></Link>
+  </div>;
+}
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -180,11 +190,15 @@ function ThemeToggle() {
 }
 
 function Index() {
+  const [expanded, setExpanded] = useState(false);
+  const [fed, setFed] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const tank = { fed, paused, feed: () => setFed((n) => n + 1), toggle: () => setPaused((v) => !v) };
   const [filter, setFilter] = useState<ProjectFilter>("All");
   const [pick, setPick] = useState<ProjectSummary | null>(null);
   const projects = PROJECT_INDEX.filter(
     (project) =>
-      VISIBLE_PROJECTS.has(project.key) && (filter === "All" || project.filter === filter),
+      VISIBLE_PROJECTS.has(project.key) && (filter === "All" ? expanded || FEATURED_WORK.has(project.key) : project.filter === filter),
   );
   const shown = new Set<string>(projects.map((project) => project.key));
 
@@ -234,8 +248,8 @@ function Index() {
             <h1 id="intro-title">Hey, I'm Bren.</h1>
             <p className="intro-role">Full-stack software engineer based in Berlin.</p>
             <p className="intro-description">
-              I build apps with a focus on good design. I founded Zero Fluency, a
-              language-learning app, amongst some other in the works. I also build smaller tools for things I do every day.
+              I founded Zero Fluency, a language-learning app that turns common words into
+              five-word practice rounds. I also make smaller tools for finding a job or a Späti in Berlin.
             </p>
             <div className="intro-actions">
               <a className="intro-primary" href="#work">
@@ -272,7 +286,7 @@ function Index() {
               </span>
             </a>
           </div>
-          <TunaTank />
+          <div className="tuna-placement-desktop"><TunaTank {...tank} /></div>
         </section>
         <section className="work-section" id="work" aria-labelledby="work-title" tabIndex={-1}>
           <h2 id="work-title" className="work-title">
@@ -292,6 +306,7 @@ function Index() {
               ))}
             </div>
             <div className="explorer-actions">
+              {filter === "All" && <button className="project-shuffle more-work-button" type="button" aria-expanded={expanded} aria-controls="portfolio-projects" onClick={() => { setExpanded((v) => !v); setPick(null); }}>{expanded ? "Show featured work only" : "More work (6)"}</button>}
               {projects.length > 1 && (
                 <button className="project-shuffle" type="button" onClick={pickProject}>
                   <Shuffle size={16} aria-hidden="true" />
@@ -314,7 +329,7 @@ function Index() {
               </span>
             </div>
           </div>
-          <div className="project-grid">
+          <div className="project-grid" id="portfolio-projects" data-curated={filter === "All" && !expanded}>
             {shown.has("zero-fluency") && (
               <article
                 id="project-zero-fluency"
@@ -332,6 +347,8 @@ function Index() {
                     Learn German, French, Spanish or Irish with frequency-ranked vocabulary, spaced
                     repetition and pronunciation audio. Built with React, TypeScript and Supabase.
                   </p>
+                  <WorkCardDetails project="zero-fluency" />
+                  <FiveWords />
                   <a href="https://zerofluency.com" target="_blank" rel="noopener noreferrer">
                     Open Zero Fluency <ArrowUpRight size={13} />
                   </a>
@@ -339,33 +356,11 @@ function Index() {
               </article>
             )}
 
+            <div className="tuna-placement-mobile"><TunaTank {...tank} /></div>
             {shown.has("spaeti-way") && (
               <article id="project-spaeti-way" tabIndex={-1} className="project-card">
-                <div className="project-art spaeti-art" aria-hidden="true">
-                  <svg viewBox="0 0 320 144" focusable="false">
-                    <g className="spaeti-streets" fill="none" stroke="currentColor" strokeWidth="2">
-                      <path d="m-10 19 88 30 24 94M45-8l31 151M-14 115l118-29 18-92M100 155l27-54 197-45M190-7l18 34 100 29M216 155l30-62 85 34M284-12l-54 154M-14 72l77-7" />
-                    </g>
-                    <g
-                      className="spaeti-compass"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinejoin="round"
-                    >
-                      <circle cx="150" cy="72" r="48" className="spaeti-disc" />
-                      <circle cx="150" cy="72" r="38" fill="none" strokeDasharray="2 5" />
-                      <path d="M150 28v7m0 74v7m-44-44h7m74 0h7" />
-                      <path className="spaeti-needle" d="m167 45-7 37-27 17 8-37z" />
-                      <path fill="none" d="m141 62 19 20" />
-                    </g>
-                    <g className="spaeti-sign" transform="translate(223 31) rotate(9)">
-                      <path d="M22 22 19 40l-6-18" />
-                      <rect width="65" height="25" rx="2" />
-                      <text x="32.5" y="16.5" textAnchor="middle">
-                        SPÄTI
-                      </text>
-                    </g>
-                  </svg>
+                <div className="project-art project-art-phone">
+                  <img src="/assets/spaeti-compass-phone.webp" width="390" height="844" loading="lazy" decoding="async" alt="Späti Way phone view with its compass pointing at a Berlin corner shop" />
                 </div>
                 <div className="project-info">
                   <p className="project-label">Berlin · Compass</p>
@@ -374,6 +369,7 @@ function Index() {
                     A pocket compass for Berlin's late-night corner shops. Follow the arrow to the
                     nearest Späti, or pick a neighbourhood without using GPS.
                   </p>
+                  <WorkCardDetails project="spaeti-way" />
                   <a
                     href="https://spaeti-way.bman3210.workers.dev"
                     target="_blank"
@@ -397,6 +393,8 @@ function Index() {
                     Explore a woodland, gather supplies, and craft tools before nightfall. Play solo
                     on desktop or mobile.
                   </p>
+                  <WorkCardDetails project="the-wind-keeps-score" />
+                  <WindClip />
                   <a href="https://wind.mannion.dev/" target="_blank" rel="noopener noreferrer">
                     Play The Wind Keeps Score <ArrowUpRight size={13} aria-hidden="true" />
                   </a>
@@ -479,6 +477,8 @@ function Index() {
                     filtering, match scoring and a local-first application tracker. Your progress
                     stays on your device.
                   </p>
+                  <JobFeeds />
+                  <Link to="/work/$project" params={{ project: "jobs-of-now" }}>Project page <ArrowUpRight size={13} aria-hidden="true" /></Link>
                   <a href="https://jobsofnow.space/" target="_blank" rel="noopener noreferrer">
                     jobsofnow.space <ArrowUpRight size={13} />
                   </a>
@@ -687,6 +687,7 @@ function Index() {
         <section className="xp-section" id="experience" aria-labelledby="xp-title">
           <div className="section-heading">
             <h2 id="xp-title">Experience</h2>
+            <Link to="/cv">Print-ready CV <ArrowUpRight size={13} aria-hidden="true" /></Link>
           </div>
           <div className="xp-list">
             <article className="xp-item">
@@ -766,41 +767,18 @@ function Index() {
             <h2 id="skills-title">Skills</h2>
           </div>
           <div className="skills-grid">
-            <div className="skill-group">
-              <h3>
-                <Palette size={17} strokeWidth={1.6} /> Frontend
-              </h3>
-              <ul>
-                <li>React, TypeScript, JavaScript</li>
-                <li>Vite, Tailwind CSS, HTML/CSS</li>
-                <li>TanStack Query, Router & Start</li>
-                <li>Vitest, Testing Library</li>
-              </ul>
-            </div>
-            <div className="skill-group">
-              <h3>
-                <Server size={17} strokeWidth={1.6} /> Backend
-              </h3>
-              <ul>
-                <li>Python, Node.js</li>
-                <li>Supabase, REST APIs (OpenAPI 3)</li>
-                <li>Data migration, workflow automation</li>
-                <li>LLM APIs, MCP servers, AI agents</li>
-                <li>Technical SEO, product growth and retention</li>
-              </ul>
-            </div>
-            <div className="skill-group">
-              <h3>
-                <Wrench size={17} strokeWidth={1.6} /> Infrastructure
-              </h3>
-              <ul>
-                <li>Linux, Docker, Ansible</li>
-                <li>Git, CI/CD, GitHub Actions</li>
-                <li>DigitalOcean, edge networking</li>
-                <li>Bash, server hardening, VPS hosting</li>
-                <li>Arch Linux daily driver, AI coding tools</li>
-              </ul>
-            </div>
+            <div className="skill-group"><h3><Palette size={17} aria-hidden="true" /> Product & frontend</h3><p>React, TypeScript, JavaScript, TanStack, Tailwind and accessible interfaces. Vitest and Testing Library.</p><Link to="/work/$project" params={{ project: "spaeti-way" }}>Späti Way compass ↗</Link></div>
+            <div className="skill-group"><h3><Server size={17} aria-hidden="true" /> Data & automation</h3><p>Public feeds, REST APIs, Python, Node.js, local-first workflows and data migration.</p><Link to="/work/$project" params={{ project: "jobs-of-now" }}>Jobs Of Now feeds ↗</Link></div>
+            <div className="skill-group"><h3><Wrench size={17} aria-hidden="true" /> Shipping & operations</h3><p>Supabase, CI/CD, production monitoring, Linux, Docker, Ansible and edge hosting.</p><Link to="/work/$project" params={{ project: "zero-fluency" }}>Zero Fluency case study ↗</Link></div>
+          </div>
+        </section>
+
+        <section className="skills-section build-notes" aria-labelledby="build-notes-title">
+          <div className="section-heading"><h2 id="build-notes-title">Build notes</h2></div>
+          <div className="skills-grid">
+            <article className="skill-group"><h3>Teach the compass in one glance</h3><p>Start with one needle. Put extra radar information behind controls, where it helps without competing with the direction.</p></article>
+            <article className="skill-group"><h3>Give practice a clear end</h3><p>Start with a five-word round rather than asking learners to configure a session before they see a word.</p></article>
+            <article className="skill-group"><h3>Keep the job tracker separate from the feed</h3><p>Save decisions on the device so a changing source list does not erase which jobs a visitor wants to follow.</p></article>
           </div>
         </section>
 
@@ -852,8 +830,8 @@ function Index() {
             <div>
               <h2 id="contact-title">Contact</h2>
               <p className="contact-copy">
-                I'm available immediately and open to full-stack, frontend, Forward Deployed
-                Engineer, data and platforms, DevOps and AI/automation roles, in Berlin or remote.
+                I'm available for full-stack roles in Berlin or remotely. I'm also open to frontend,
+                forward-deployed engineering, data and platforms, DevOps, and AI and automation roles.
               </p>
             </div>
             <div className="contact-links">
@@ -964,17 +942,14 @@ function ScrollFish() {
   );
 }
 
-function TunaTank() {
-  const [fed, setFed] = useState(0);
-  const [paused, setPaused] = useState(false);
-
+function TunaTank({ fed, paused, feed, toggle }: { fed: number; paused: boolean; feed: () => void; toggle: () => void }) {
   return (
     <div className="tuna-tank" data-paused={paused}>
       <div className="tuna-label" aria-hidden="true">
         <span>IONISINGTUNA</span>
         <span>01 / THE TANK</span>
       </div>
-      <button className="tuna-feed" type="button" onClick={() => setFed((count) => count + 1)}>
+      <button className="tuna-feed" type="button" onClick={feed}>
         <svg viewBox="0 0 240 82" aria-hidden="true" focusable="false">
           <path className="tuna-currents" d="M0 18h37m127 32h76M0 67h51m128-55h61" />
           <g className="tuna-swim">
@@ -1011,7 +986,7 @@ function TunaTank() {
         <span className="tuna-status" role="status">
           {fed === 0 ? "Hungry" : `Snacks: ${fed}`}
         </span>
-        <button className="tuna-pause" type="button" onClick={() => setPaused((value) => !value)}>
+        <button className="tuna-pause" type="button" onClick={toggle}>
           {paused ? "Resume swim" : "Pause swim"}
         </button>
       </div>
