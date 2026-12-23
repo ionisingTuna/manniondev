@@ -1,5 +1,7 @@
 # manniondev
 
+[Watch the 8 second promo](promo/promo.mp4)
+
 [![GitArena Stats](https://gitarena.dev/api/badge/ionisingTuna?timeframe=month&theme=light&color=orange)](https://gitarena.dev/u/ionisingTuna)
 
 Source code for [mannion.dev](https://mannion.dev/), a personal portfolio and selected projects.
