@@ -2,6 +2,12 @@
 
 Source code for [mannion.dev](https://mannion.dev/), a personal portfolio and selected projects.
 
+## Screenshots
+
+![The mannion.dev portfolio showing its introduction and a featured project](./portfolio-preview.png)
+
+The portfolio homepage from a local preview.
+
 ## Development
 
 You need Node.js and npm ([install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)).
