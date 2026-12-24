@@ -1,6 +1,12 @@
 # manniondev
 
+https://github.com/user-attachments/assets/220ec8e2-b473-4a17-b63f-0f3873706a32
+
 [Watch the 8 second promo](promo/promo.mp4)
+
+https://github.com/user-attachments/assets/7cd0faf9-0e44-454c-8bcf-8a0f38780ea4
+
+[Open the Wind Embermere MP4](public/assets/wind-embermere-15s.mp4)
 
 [![GitArena Stats](https://gitarena.dev/api/badge/ionisingTuna?timeframe=month&theme=light&color=orange)](https://gitarena.dev/u/ionisingTuna)
 
