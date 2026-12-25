@@ -66,6 +66,9 @@ const PROJECT_INDEX = [
 }>;
 type ProjectSummary = (typeof PROJECT_INDEX)[number];
 const FEATURED_WORK: ReadonlySet<string> = new Set(["zero-fluency", "spaeti-way", "the-wind-keeps-score"]);
+const MORE_WORK_COUNT = PROJECT_INDEX.filter(
+  ({ key }) => VISIBLE_PROJECTS.has(key) && !FEATURED_WORK.has(key),
+).length;
 
 function WorkCardDetails({ project }: { project: WorkKey }) {
   return <div className="work-card-details">
@@ -309,7 +312,7 @@ function Index() {
               ))}
             </div>
             <div className="explorer-actions">
-              {filter === "All" && <button className="project-shuffle more-work-button" type="button" aria-expanded={expanded} aria-controls="portfolio-projects" onClick={() => { setExpanded((v) => !v); setPick(null); }}>{expanded ? "Show featured work only" : "More work (6)"}</button>}
+              {filter === "All" && MORE_WORK_COUNT > 0 && <button className="project-shuffle more-work-button" type="button" aria-expanded={expanded} aria-controls="portfolio-projects" onClick={() => { setExpanded((v) => !v); setPick(null); }}>{expanded ? "Show featured work only" : `More work (${MORE_WORK_COUNT})`}</button>}
               {projects.length > 1 && (
                 <button className="project-shuffle" type="button" onClick={pickProject}>
                   <Shuffle size={16} aria-hidden="true" />
