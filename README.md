@@ -45,3 +45,15 @@ flowchart TD
     Install --> Dev["npm run dev"]
     Dev --> Preview["Open the development URL"]
 ```
+
+## Optional browser error reporting
+
+Sentry reporting is off by default and applies only to unexpected errors in the
+React root error boundary on an HTTPS production build. A deployment with
+approved reporting can set `VITE_MANNIONDEV_SENTRY_ENABLED=true` and
+`VITE_MANNIONDEV_SENTRY_DSN` to this app's Sentry project DSN before building.
+`VITE_MANNIONDEV_SENTRY_ENVIRONMENT` can identify a deployment, such as `staging`.
+
+Only standard error types and first-party bundle positions are sent. Raw
+messages, input, URLs with query strings, request and user data, logs, traces
+and replay are not sent. Server and Lovable preview error handling is unchanged.
