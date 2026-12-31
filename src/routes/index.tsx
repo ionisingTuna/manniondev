@@ -437,7 +437,7 @@ function Index() {
                     CSS.
                   </p>
                   <a
-                    href="https://number-buddy-46.lovable.app"
+                    href="https://tuna-calc.lovable.app/calculator"
                     target="_blank"
                     rel="noopener noreferrer"
                   >
@@ -521,7 +521,7 @@ function Index() {
                   <h3>My Ledger</h3>
                   <p>Track income and expenses in euros, with entries saved in the browser.</p>
                   <a
-                    href="https://tidy-tally-trail.lovable.app"
+                    href="https://walletwolf.lovable.app"
                     target="_blank"
                     rel="noopener noreferrer"
                   >
